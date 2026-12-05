@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from urllib.error import URLError
 
 from fridge.agent import FridgeAgent
@@ -44,6 +44,37 @@ class AgentTests(unittest.TestCase):
         with self.assertRaisesRegex(UserError, '庫存已變更'):
             self.agent.confirm(planned['meal_id'])
         self.assertEqual(self.agent.inventory(), before)
+
+    def test_shortage_repair_revalidates_once_without_recalling_model(self):
+        model = Mock(model='case-replay')
+        model.select.return_value = ['R01', 'R11']
+        stock = self.agent.inventory()
+        before = self.agent.plan(2, 20, 2, priority=['板豆腐'], model=model, repair_shortages=False)
+        self.assertEqual(before['status'], 'insufficient_stock')
+        model.reset_mock()
+        after = self.agent.plan(2, 20, 2, priority=['板豆腐'], model=model)
+        model.select.assert_called_once()
+        self.assertEqual(after['status'], 'ready')
+        self.assertEqual(after['recipe_ids'], ['R01', 'R02'])
+        self.assertEqual(after['required'], self.agent.plan(2, 20, 2, priority=['板豆腐'])['required'])
+        repairs = [event for event in after['trace'] if event['stage'] == 'Repair']
+        self.assertEqual(len(repairs), 1)
+        self.assertEqual(repairs[0]['rejected_ids'], ['R01', 'R11'])
+        self.assertEqual(sum(e['stage'] == 'Tool Call' and e['tool'] == 'validate_meal' for e in after['trace']), 2)
+        self.assertEqual(self.agent.inventory(), stock)
+
+    def test_repair_preserves_shopping_and_no_solution_outcomes(self):
+        model = Mock(model='case-replay')
+        model.select.return_value = ['R01', 'R11']
+        shopping = self.agent.plan(2, 20, 2, priority=['板豆腐'], shopping=True, model=model)
+        self.assertEqual(shopping['status'], 'shopping_needed')
+        self.assertNotIn('meal_id', shopping)
+        self.assertFalse(any(event['stage'] == 'Repair' for event in shopping['trace']))
+        for item in self.agent.inventory()['items']:
+            self.agent.set_item(item['name'], 0)
+        impossible = self.agent.plan(2, 20, 2)
+        self.assertEqual(impossible['status'], 'insufficient_stock')
+        self.assertFalse(any(event['stage'] == 'Repair' for event in impossible['trace']))
 
     def test_time_exclusion_and_invalid_quantity(self):
         self.assertEqual(self.agent.plan(2, 3, 2)['status'], 'no_candidates')

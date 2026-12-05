@@ -1,5 +1,26 @@
 # 冰箱食材與餐食規劃助手
 
+## 指定作業 3 功能強化與實驗
+
+作業 3 加入一次有上限的缺料重選。當使用者禁止採買、首選菜單缺料且原候選內另有食材齊全的組合，Agent 依原排序挑出第一組可行菜單，並用同一份庫存快照再驗證一次。重選不再呼叫 Ollama。無可行方案、允許採買，以及模型回傳格式錯誤時，沿用原本的處置。
+
+- [實驗設計、結果與限制](docs/assignment-3.md)
+- [20 個固定測試案例](data/assignment3_cases.json)
+- [受控重播逐次紀錄](docs/evidence/assignment3-replay.json)與[真實 Ollama 逐次紀錄](docs/evidence/assignment3-live.json)
+
+改進前使用同一份程式的 `repair_shortages=False`，改進後使用預設的 `True`。下列指令會各跑 20 案、3 輪，每版 60 次。兩版均採各自的獨立 SQLite，測試不會修改平常的庫存。第一次使用 Podman 或 Windows WSL 時，請參照後面的作業 2 部署指令及 Windows 相容設定。建置映像時將標籤改為 `fridge-agent:hw3` 即可。
+
+```powershell
+python -X utf8 -m unittest discover -s tests -v
+python -X utf8 -m fridge.experiment --output runtime/assignment3-replay.json
+$env:OLLAMA_MODEL = 'qwen3:1.7b'
+python -X utf8 -m fridge.experiment --ollama --output runtime/assignment3-live.json
+```
+
+若要在容器跑真實模型，請讓 `OLLAMA_HOST` 指向容器能連到的 Ollama 端點，執行同樣的 `python -m fridge.experiment --ollama`，並提供 `--output` 路徑。Windows + WSL 實測使用 `build --isolation chroot` 與 `run --cgroups=disabled`，詳細連線設定見下方的 WSL 節。
+
+## 指定作業 2 專案與部署說明
+
 AI Agent 課程指定作業 2。使用者登錄食材庫存，指定人數、道數、時間上限及排除或優先食材。Agent 用工具查詢庫存及食譜，檢查整份菜單的食材總量與時間，再提供菜單、缺料或無解原因。料理完成後，使用者可確認依菜單列出的用量扣除庫存。
 
 ## 快速展示

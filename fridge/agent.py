@@ -53,7 +53,8 @@ class FridgeAgent:
             raise UserError('所選菜單超過時間或包含排除食材。')
         return recipes, required, missing, total
 
-    def plan(self, servings, minutes, dishes=1, excluded=(), priority=(), shopping=False, preference='', model=None):
+    def plan(self, servings, minutes, dishes=1, excluded=(), priority=(), shopping=False, preference='', model=None,
+             *, repair_shortages=True):
         request = {'servings': servings, 'minutes': minutes, 'dishes': dishes, 'excluded': list(excluded),
                    'priority': list(priority), 'shopping': shopping, 'preference': preference}
         trace = []
@@ -67,7 +68,7 @@ class FridgeAgent:
             log('Result', status=status, message=message, **{k: v for k, v in details.items() if k != 'recipes'})
             return {'status': status, 'mode': mode, 'message': message, **details, 'trace': trace}
 
-        log('User Input', mode=mode, request=request)
+        log('User Input', mode=mode, request=request, repair_shortages=repair_shortages)
         try:
             if type(servings) is not int or servings not in (1, 2) or type(dishes) is not int or dishes not in (1, 2):
                 raise UserError('請選 1～2 人和 1～2 道菜。')
@@ -92,11 +93,31 @@ class FridgeAgent:
                 return result('no_candidates', '找不到符合條件的菜單。請增加時間、減少道數或調整排除項目。')
 
             log('Decision', summary='選一組候選菜單，交由工具加總並檢查。', mode=mode)
-            ids = model.select(request, options) if model is not None else options[0]['recipe_ids']
-            log('Tool Call', tool='validate_meal', arguments={'recipe_ids': ids, 'servings': servings})
-            recipes, required, missing, total = self.validate_meal(ids, options, request, stock)
-            log('Observation', tool='validate_meal', minutes=total, required=self.catalog.items(required),
-                missing=self.catalog.items(missing))
+            if model is not None:
+                log('Model Call', model=model.model)
+                ids = model.select(request, options)
+            else:
+                ids = options[0]['recipe_ids']
+
+            def verify(selection):
+                log('Tool Call', tool='validate_meal', arguments={'recipe_ids': selection, 'servings': servings})
+                checked = self.validate_meal(selection, options, request, stock)
+                _, required, missing, total = checked
+                log('Observation', tool='validate_meal', minutes=total, required=self.catalog.items(required),
+                    missing=self.catalog.items(missing))
+                return checked
+
+            recipes, required, missing, total = verify(ids)
+            if repair_shortages and missing and not shopping:
+                # Reuse the same snapshot and ranking. One distinct, fully stocked
+                # candidate is enough; the validator still checks it independently.
+                replacement = next((option['recipe_ids'] for option in options if not option['missing']
+                                    and set(option['recipe_ids']) != set(ids)), None)
+                if replacement is not None:
+                    log('Repair', reason='stock_shortage', rejected_ids=ids, missing=self.catalog.items(missing),
+                        replacement_ids=replacement, summary='從原候選選第一組食材齊全的菜單，再驗證一次。')
+                    ids = replacement
+                    recipes, required, missing, total = verify(ids)
             if missing and not shopping:
                 log('Decision', summary='所選菜單缺料且禁止採買，停止規劃。')
                 return result('insufficient_stock', '所選菜單庫存不足。可補登庫存、改選條件，或允許採買。',

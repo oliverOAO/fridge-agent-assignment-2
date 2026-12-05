@@ -1,0 +1,25 @@
+{
+  "base_stock": {"雞蛋": 4, "板豆腐": 300, "高麗菜": 400, "蒜頭": 20, "食用油": 30, "鹽": 10},
+  "cases": [
+    {"id":"T01", "category":"缺料可修正", "description":"兩人雙菜，首選含未登錄的青花菜", "request":{"servings":2,"minutes":20,"dishes":2,"priority":["板豆腐"]}, "first_ids":["R01","R11"], "expected":"ready"},
+    {"id":"T02", "category":"缺料可修正", "description":"兩人雙菜，首選含未登錄的菠菜", "request":{"servings":2,"minutes":20,"dishes":2,"preference":"偏好清爽的葉菜"}, "first_ids":["R01","R12"], "expected":"ready"},
+    {"id":"T03", "category":"缺料可修正", "description":"已排除雞蛋，首選缺醬油", "request":{"servings":1,"minutes":23,"dishes":2,"excluded":["雞蛋"]}, "first_ids":["R02","R04"], "expected":"ready"},
+    {"id":"T04", "category":"缺料可修正", "description":"兩人一菜，番茄差 20 公克", "stock_changes":{"番茄":280}, "request":{"servings":2,"minutes":12,"dishes":1,"priority":["番茄"],"excluded":["洋蔥","胡蘿蔔"]}, "first_ids":["R03"], "expected":"ready"},
+    {"id":"T05", "category":"缺料可修正", "description":"雞蛋不足以供兩人份玉米炒蛋", "stock_changes":{"雞蛋":2,"罐裝玉米粒":180}, "request":{"servings":2,"minutes":12,"dishes":1}, "first_ids":["R21"], "expected":"ready"},
+    {"id":"T06", "category":"缺料可修正", "description":"兩道菜各自可做，合計用油不足", "stock_changes":{"食用油":10,"醬油":20}, "request":{"servings":2,"minutes":24,"dishes":2,"priority":["板豆腐"]}, "first_ids":["R01","R02"], "expected":"ready"},
+    {"id":"T07", "category":"缺料可修正", "description":"菜單含家中沒有的香油，仍有其他菜色", "stock_changes":{"番茄":200,"小黃瓜":200}, "request":{"servings":1,"minutes":15,"dishes":1,"priority":["小黃瓜"]}, "first_ids":["R30"], "expected":"ready"},
+    {"id":"T08", "category":"缺料可修正", "description":"豆腐優先，但首選需要額外醬油", "stock_changes":{"板豆腐":250}, "request":{"servings":1,"minutes":16,"dishes":1,"priority":["板豆腐"]}, "first_ids":["R04"], "expected":"ready"},
+    {"id":"T09", "category":"首選可行", "description":"正常兩人雙菜並優先使用豆腐", "request":{"servings":2,"minutes":20,"dishes":2,"priority":["板豆腐"]}, "first_ids":["R01","R02"], "expected":"ready"},
+    {"id":"T10", "category":"首選可行", "description":"八分鐘內完成高麗菜", "request":{"servings":1,"minutes":8,"dishes":1,"priority":["高麗菜"]}, "first_ids":["R02"], "expected":"ready"},
+    {"id":"T11", "category":"首選可行", "description":"排除雞蛋與板豆腐", "request":{"servings":2,"minutes":12,"dishes":1,"excluded":["雞蛋","板豆腐"]}, "first_ids":["R02"], "expected":"ready"},
+    {"id":"T12", "category":"首選可行", "description":"兩人炒豆腐時，雞蛋與豆腐恰好足夠", "stock_changes":{"雞蛋":2,"板豆腐":200}, "request":{"servings":2,"minutes":10,"dishes":1,"priority":["板豆腐"]}, "first_ids":["R01"], "expected":"ready"},
+    {"id":"T13", "category":"首選可行", "description":"週末一人、兩道含基本調味料", "request":{"servings":1,"minutes":22,"dishes":2}, "first_ids":["R02","R10"], "expected":"ready"},
+    {"id":"T14", "category":"缺料無替代", "description":"空庫存且不採買", "use_base_stock":false, "request":{"servings":2,"minutes":20,"dishes":2}, "expected":"insufficient_stock"},
+    {"id":"T15", "category":"缺料無替代", "description":"只有雞蛋，其他原料皆不足", "use_base_stock":false, "stock_changes":{"雞蛋":10}, "request":{"servings":1,"minutes":20,"dishes":1}, "expected":"insufficient_stock"},
+    {"id":"T16", "category":"允許採買", "description":"空庫存，允許採買雙菜缺料", "use_base_stock":false, "request":{"servings":2,"minutes":20,"dishes":2,"shopping":true}, "expected":"shopping_needed"},
+    {"id":"T17", "category":"允許採買", "description":"缺香油，允許採買以保留偏好菜色", "use_base_stock":false, "stock_changes":{"小黃瓜":200,"番茄":200,"鹽":5}, "request":{"servings":1,"minutes":7,"dishes":1,"shopping":true}, "first_ids":["R30"], "expected":"shopping_needed"},
+    {"id":"T18", "category":"查無候選", "description":"三分鐘內要求兩道菜", "request":{"servings":2,"minutes":3,"dishes":2}, "expected":"no_candidates"},
+    {"id":"T19", "category":"查無候選", "description":"七分鐘內排除最短食譜的番茄", "request":{"servings":1,"minutes":7,"dishes":1,"excluded":["番茄"]}, "expected":"no_candidates"},
+    {"id":"T20", "category":"輸入錯誤", "description":"輸入超出系統範圍的三人餐", "request":{"servings":3,"minutes":20,"dishes":1}, "expected":"error"}
+  ]
+}
