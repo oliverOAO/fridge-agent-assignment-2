@@ -20,6 +20,18 @@ class FridgeAgent:
         revision, stock = self.storage.snapshot()
         return {'revision': revision, 'items': self.catalog.items(stock)}
 
+    def preferences(self):
+        return self.storage.read_preferences()
+
+    def save_preferences(self, excluded=(), priority=()):
+        excluded = sorted(set(excluded))
+        priority = sorted(set(priority))
+        self.catalog.values(excluded + priority)
+        if set(excluded).intersection(priority):
+            raise UserError('同一食材不能同時排除與優先使用。')
+        self.storage.save_preferences(excluded, priority)
+        return {'excluded': excluded, 'priority': priority}
+
     def search_recipes(self, excluded, minutes):
         return [recipe for recipe in self.catalog.recipes.values()
                 if recipe['minutes'] <= minutes and not excluded.intersection(row[0] for row in recipe['items'])]

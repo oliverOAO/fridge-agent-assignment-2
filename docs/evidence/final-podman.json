@@ -1,0 +1,9 @@
+{
+  "engine": "podman version 5.8.10",
+  "image": "fridge-agent:final",
+  "container": "fridge-agent-final",
+  "health": "ok",
+  "port": 8502,
+  "volume": "fridge-final-data",
+  "transport": "WSL loopback and Windows process bridge"
+}

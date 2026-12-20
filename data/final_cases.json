@@ -1,0 +1,22 @@
+[
+  {"id":"F01","case":"T09","mode":"ollama","input":"兩人份兩道菜，20 分鐘內優先使用板豆腐"},
+  {"id":"F02","case":"T10","mode":"ollama","input":"一人份，8 分鐘內使用高麗菜"},
+  {"id":"F03","case":"T11","mode":"ollama","input":"兩人份且排除雞蛋、板豆腐"},
+  {"id":"F04","case":"T12","mode":"ollama","input":"雞蛋與板豆腐恰好可做兩人份"},
+  {"id":"F05","case":"T16","mode":"ollama","input":"空庫存，允許採買"},
+  {"id":"F06","case":"T01","mode":"replay","input":"首選含缺貨青花菜，禁止採買且有替代組合","repairs":1},
+  {"id":"F07","case":"T06","mode":"replay","input":"兩道合計用油超出庫存，仍有替代組合","repairs":1},
+  {"id":"F08","case":"T14","mode":"rules","input":"空庫存且禁止採買"},
+  {"id":"F09","case":"T15","mode":"rules","input":"只有雞蛋，沒有可行組合"},
+  {"id":"F10","case":"T18","mode":"rules","input":"3 分鐘內要求兩道菜"},
+  {"id":"F11","case":"T19","mode":"rules","input":"7 分鐘內排除番茄，查無候選"},
+  {"id":"F12","case":"T20","mode":"rules","input":"送出超出範圍的三人餐"},
+  {"id":"F13","case":"T17","mode":"rules","input":"允許採買且缺香油，列出缺料"},
+  {"id":"F14","mode":"workflow","action":"confirm","input":"可行菜單確認後重開資料庫","expected":"confirmed_and_persisted"},
+  {"id":"F15","mode":"workflow","action":"duplicate","input":"同一筆菜單連續確認兩次","expected":"already_confirmed"},
+  {"id":"F16","mode":"workflow","action":"stale","input":"規劃後另行修改雞蛋庫存，再確認舊菜單","expected":"stale_rejected"},
+  {"id":"F17","mode":"workflow","action":"preferences","input":"保存排除、優先食材後重開資料庫","expected":"preferences_persisted"},
+  {"id":"F18","mode":"workflow","action":"invalid_preferences","input":"同一食材同時排除與優先","expected":"preference_conflict_rejected"},
+  {"id":"F19","mode":"workflow","action":"cli_defaults","input":"命令列套用已儲存偏好，再覆寫本餐排除欄位","expected":"saved_then_overridden"},
+  {"id":"F20","mode":"workflow","action":"invalid_model","input":"模擬模型傳來不屬於候選的食譜 ID","expected":"unknown_recipe_rejected"}
+]

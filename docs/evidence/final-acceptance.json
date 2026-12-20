@@ -1,0 +1,5594 @@
+{
+  "metadata": {
+    "python": "3.11.18",
+    "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "ollama_version": "0.40.23",
+    "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+    "model": "qwen3:1.7b"
+  },
+  "summary": {
+    "PASS": 20,
+    "FAIL": 0,
+    "SKIP": 0
+  },
+  "performance": {
+    "rules": {
+      "n": 6,
+      "median_ms": 0.52,
+      "max_ms": 1.51
+    },
+    "replay": {
+      "n": 2,
+      "median_ms": 4.78,
+      "max_ms": 4.88
+    },
+    "ollama": {
+      "n": 5,
+      "median_ms": 612.3,
+      "max_ms": 5336.69
+    }
+  },
+  "cases": [
+    {
+      "id": "F01",
+      "case": "T09",
+      "mode": "ollama",
+      "input": "兩人份兩道菜，20 分鐘內優先使用板豆腐",
+      "expected": "ready",
+      "actual": "ready",
+      "outcome": "PASS",
+      "elapsed_ms": 5336.688,
+      "stock": {
+        "雞蛋": 4,
+        "板豆腐": 300,
+        "高麗菜": 400,
+        "蒜頭": 20,
+        "食用油": 30,
+        "鹽": 10
+      },
+      "errors": [],
+      "detail": {
+        "status": "ready",
+        "mode": "Ollama qwen3:1.7b",
+        "message": "菜單符合條件。料理完成後可確認扣除列出的用量。",
+        "meal_id": "243fcfa832cb44b0a6345455cab1708d",
+        "recipes": [
+          {
+            "id": "R01",
+            "name": "豆腐炒蛋",
+            "minutes": 10,
+            "items": [
+              [
+                "雞蛋",
+                1,
+                "顆"
+              ],
+              [
+                "板豆腐",
+                100,
+                "公克"
+              ],
+              [
+                "食用油",
+                5,
+                "毫升"
+              ],
+              [
+                "鹽",
+                1,
+                "公克"
+              ]
+            ],
+            "steps": [
+              "豆腐切小丁，雞蛋打散加鹽。",
+              "下油煎豆腐，再加入蛋液翻炒至凝固。"
+            ]
+          },
+          {
+            "id": "R02",
+            "name": "蒜炒高麗菜",
+            "minutes": 8,
+            "items": [
+              [
+                "高麗菜",
+                120,
+                "公克"
+              ],
+              [
+                "蒜頭",
+                5,
+                "公克"
+              ],
+              [
+                "食用油",
+                5,
+                "毫升"
+              ],
+              [
+                "鹽",
+                1,
+                "公克"
+              ]
+            ],
+            "steps": [
+              "高麗菜洗淨切塊，蒜頭切碎。",
+              "用油炒香蒜末，下菜炒至軟熟，加鹽調味。"
+            ]
+          }
+        ],
+        "recipe_ids": [
+          "R01",
+          "R02"
+        ],
+        "servings": 2,
+        "minutes": 18,
+        "required": [
+          {
+            "name": "板豆腐",
+            "quantity": 200,
+            "unit": "公克"
+          },
+          {
+            "name": "蒜頭",
+            "quantity": 10,
+            "unit": "公克"
+          },
+          {
+            "name": "雞蛋",
+            "quantity": 2,
+            "unit": "顆"
+          },
+          {
+            "name": "食用油",
+            "quantity": 20,
+            "unit": "毫升"
+          },
+          {
+            "name": "高麗菜",
+            "quantity": 240,
+            "unit": "公克"
+          },
+          {
+            "name": "鹽",
+            "quantity": 4,
+            "unit": "公克"
+          }
+        ],
+        "missing": [],
+        "trace": [
+          {
+            "stage": "User Input",
+            "elapsed_ms": 0,
+            "mode": "Ollama qwen3:1.7b",
+            "request": {
+              "servings": 2,
+              "minutes": 20,
+              "dishes": 2,
+              "excluded": [],
+              "priority": [
+                "板豆腐"
+              ],
+              "shopping": false,
+              "preference": ""
+            },
+            "repair_shortages": true
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "先取得目前庫存，再依排除食材與時間找食譜。"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "arguments": {}
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "revision": 6,
+            "items": [
+              {
+                "name": "板豆腐",
+                "quantity": 300,
+                "unit": "公克"
+              },
+              {
+                "name": "蒜頭",
+                "quantity": 20,
+                "unit": "公克"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 4,
+                "unit": "顆"
+              },
+              {
+                "name": "食用油",
+                "quantity": 30,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 400,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 10,
+                "unit": "公克"
+              }
+            ]
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "arguments": {
+              "excluded": [],
+              "minutes": 20
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 1,
+            "tool": "search_recipes",
+            "recipe_count": 29,
+            "options": [
+              {
+                "recipe_ids": [
+                  "R01",
+                  "R02"
+                ],
+                "names": [
+                  "豆腐炒蛋",
+                  "蒜炒高麗菜"
+                ],
+                "missing": [],
+                "minutes": 18,
+                "uses_priority": [
+                  "板豆腐"
+                ]
+              },
+              {
+                "recipe_ids": [
+                  "R01",
+                  "R12"
+                ],
+                "names": [
+                  "豆腐炒蛋",
+                  "蒜炒菠菜"
+                ],
+                "missing": [
+                  {
+                    "name": "菠菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 18,
+                "uses_priority": [
+                  "板豆腐"
+                ]
+              },
+              {
+                "recipe_ids": [
+                  "R01",
+                  "R11"
+                ],
+                "names": [
+                  "豆腐炒蛋",
+                  "蒜炒青花菜"
+                ],
+                "missing": [
+                  {
+                    "name": "青花菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 20,
+                "uses_priority": [
+                  "板豆腐"
+                ]
+              },
+              {
+                "recipe_ids": [
+                  "R02",
+                  "R04"
+                ],
+                "names": [
+                  "蒜炒高麗菜",
+                  "香煎豆腐"
+                ],
+                "missing": [
+                  {
+                    "name": "醬油",
+                    "quantity": 10,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 20,
+                "uses_priority": [
+                  "板豆腐"
+                ]
+              },
+              {
+                "recipe_ids": [
+                  "R02",
+                  "R12"
+                ],
+                "names": [
+                  "蒜炒高麗菜",
+                  "蒜炒菠菜"
+                ],
+                "missing": [
+                  {
+                    "name": "菠菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 16,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R02",
+                  "R21"
+                ],
+                "names": [
+                  "蒜炒高麗菜",
+                  "玉米炒蛋"
+                ],
+                "missing": [
+                  {
+                    "name": "罐裝玉米粒",
+                    "quantity": 150,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 17,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R02",
+                  "R11"
+                ],
+                "names": [
+                  "蒜炒高麗菜",
+                  "蒜炒青花菜"
+                ],
+                "missing": [
+                  {
+                    "name": "青花菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 18,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R02",
+                  "R05"
+                ],
+                "names": [
+                  "蒜炒高麗菜",
+                  "洋蔥炒蛋"
+                ],
+                "missing": [
+                  {
+                    "name": "洋蔥",
+                    "quantity": 160,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 19,
+                "uses_priority": []
+              }
+            ]
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 1,
+            "summary": "選一組候選菜單，交由工具加總並檢查。",
+            "mode": "Ollama qwen3:1.7b"
+          },
+          {
+            "stage": "Model Call",
+            "elapsed_ms": 1,
+            "model": "qwen3:1.7b"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 5331,
+            "tool": "validate_meal",
+            "arguments": {
+              "recipe_ids": [
+                "R01",
+                "R02"
+              ],
+              "servings": 2
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 5331,
+            "tool": "validate_meal",
+            "minutes": 18,
+            "required": [
+              {
+                "name": "板豆腐",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "蒜頭",
+                "quantity": 10,
+                "unit": "公克"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 2,
+                "unit": "顆"
+              },
+              {
+                "name": "食用油",
+                "quantity": 20,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 240,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 4,
+                "unit": "公克"
+              }
+            ],
+            "missing": []
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 5331,
+            "summary": "通過檢查，保存待確認菜單，維持庫存原值。"
+          },
+          {
+            "stage": "Result",
+            "elapsed_ms": 5336,
+            "status": "ready",
+            "message": "菜單符合條件。料理完成後可確認扣除列出的用量。",
+            "meal_id": "243fcfa832cb44b0a6345455cab1708d",
+            "recipe_ids": [
+              "R01",
+              "R02"
+            ],
+            "servings": 2,
+            "minutes": 18,
+            "required": [
+              {
+                "name": "板豆腐",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "蒜頭",
+                "quantity": 10,
+                "unit": "公克"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 2,
+                "unit": "顆"
+              },
+              {
+                "name": "食用油",
+                "quantity": 20,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 240,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 4,
+                "unit": "公克"
+              }
+            ],
+            "missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "F02",
+      "case": "T10",
+      "mode": "ollama",
+      "input": "一人份，8 分鐘內使用高麗菜",
+      "expected": "ready",
+      "actual": "ready",
+      "outcome": "PASS",
+      "elapsed_ms": 591.511,
+      "stock": {
+        "雞蛋": 4,
+        "板豆腐": 300,
+        "高麗菜": 400,
+        "蒜頭": 20,
+        "食用油": 30,
+        "鹽": 10
+      },
+      "errors": [],
+      "detail": {
+        "status": "ready",
+        "mode": "Ollama qwen3:1.7b",
+        "message": "菜單符合條件。料理完成後可確認扣除列出的用量。",
+        "meal_id": "f01d071f92154f73bbe2366ba967287d",
+        "recipes": [
+          {
+            "id": "R02",
+            "name": "蒜炒高麗菜",
+            "minutes": 8,
+            "items": [
+              [
+                "高麗菜",
+                120,
+                "公克"
+              ],
+              [
+                "蒜頭",
+                5,
+                "公克"
+              ],
+              [
+                "食用油",
+                5,
+                "毫升"
+              ],
+              [
+                "鹽",
+                1,
+                "公克"
+              ]
+            ],
+            "steps": [
+              "高麗菜洗淨切塊，蒜頭切碎。",
+              "用油炒香蒜末，下菜炒至軟熟，加鹽調味。"
+            ]
+          }
+        ],
+        "recipe_ids": [
+          "R02"
+        ],
+        "servings": 1,
+        "minutes": 8,
+        "required": [
+          {
+            "name": "蒜頭",
+            "quantity": 5,
+            "unit": "公克"
+          },
+          {
+            "name": "食用油",
+            "quantity": 5,
+            "unit": "毫升"
+          },
+          {
+            "name": "高麗菜",
+            "quantity": 120,
+            "unit": "公克"
+          },
+          {
+            "name": "鹽",
+            "quantity": 1,
+            "unit": "公克"
+          }
+        ],
+        "missing": [],
+        "trace": [
+          {
+            "stage": "User Input",
+            "elapsed_ms": 0,
+            "mode": "Ollama qwen3:1.7b",
+            "request": {
+              "servings": 1,
+              "minutes": 8,
+              "dishes": 1,
+              "excluded": [],
+              "priority": [
+                "高麗菜"
+              ],
+              "shopping": false,
+              "preference": ""
+            },
+            "repair_shortages": true
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "先取得目前庫存，再依排除食材與時間找食譜。"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "arguments": {}
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "revision": 6,
+            "items": [
+              {
+                "name": "板豆腐",
+                "quantity": 300,
+                "unit": "公克"
+              },
+              {
+                "name": "蒜頭",
+                "quantity": 20,
+                "unit": "公克"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 4,
+                "unit": "顆"
+              },
+              {
+                "name": "食用油",
+                "quantity": 30,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 400,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 10,
+                "unit": "公克"
+              }
+            ]
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "arguments": {
+              "excluded": [],
+              "minutes": 8
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "recipe_count": 5,
+            "options": [
+              {
+                "recipe_ids": [
+                  "R02"
+                ],
+                "names": [
+                  "蒜炒高麗菜"
+                ],
+                "missing": [],
+                "minutes": 8,
+                "uses_priority": [
+                  "高麗菜"
+                ]
+              },
+              {
+                "recipe_ids": [
+                  "R12"
+                ],
+                "names": [
+                  "蒜炒菠菜"
+                ],
+                "missing": [
+                  {
+                    "name": "菠菜",
+                    "quantity": 150,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 8,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R30"
+                ],
+                "names": [
+                  "番茄小黃瓜拌菜"
+                ],
+                "missing": [
+                  {
+                    "name": "小黃瓜",
+                    "quantity": 100,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "番茄",
+                    "quantity": 100,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "香油",
+                    "quantity": 3,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 7,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R13"
+                ],
+                "names": [
+                  "芝麻小黃瓜"
+                ],
+                "missing": [
+                  {
+                    "name": "小黃瓜",
+                    "quantity": 120,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "醬油",
+                    "quantity": 5,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "香油",
+                    "quantity": 3,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 8,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R23"
+                ],
+                "names": [
+                  "玉米小黃瓜拌菜"
+                ],
+                "missing": [
+                  {
+                    "name": "小黃瓜",
+                    "quantity": 100,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "罐裝玉米粒",
+                    "quantity": 70,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "香油",
+                    "quantity": 3,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 8,
+                "uses_priority": []
+              }
+            ]
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "選一組候選菜單，交由工具加總並檢查。",
+            "mode": "Ollama qwen3:1.7b"
+          },
+          {
+            "stage": "Model Call",
+            "elapsed_ms": 0,
+            "model": "qwen3:1.7b"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 585,
+            "tool": "validate_meal",
+            "arguments": {
+              "recipe_ids": [
+                "R02"
+              ],
+              "servings": 1
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 585,
+            "tool": "validate_meal",
+            "minutes": 8,
+            "required": [
+              {
+                "name": "蒜頭",
+                "quantity": 5,
+                "unit": "公克"
+              },
+              {
+                "name": "食用油",
+                "quantity": 5,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 120,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 1,
+                "unit": "公克"
+              }
+            ],
+            "missing": []
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 585,
+            "summary": "通過檢查，保存待確認菜單，維持庫存原值。"
+          },
+          {
+            "stage": "Result",
+            "elapsed_ms": 591,
+            "status": "ready",
+            "message": "菜單符合條件。料理完成後可確認扣除列出的用量。",
+            "meal_id": "f01d071f92154f73bbe2366ba967287d",
+            "recipe_ids": [
+              "R02"
+            ],
+            "servings": 1,
+            "minutes": 8,
+            "required": [
+              {
+                "name": "蒜頭",
+                "quantity": 5,
+                "unit": "公克"
+              },
+              {
+                "name": "食用油",
+                "quantity": 5,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 120,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 1,
+                "unit": "公克"
+              }
+            ],
+            "missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "F03",
+      "case": "T11",
+      "mode": "ollama",
+      "input": "兩人份且排除雞蛋、板豆腐",
+      "expected": "ready",
+      "actual": "ready",
+      "outcome": "PASS",
+      "elapsed_ms": 588.976,
+      "stock": {
+        "雞蛋": 4,
+        "板豆腐": 300,
+        "高麗菜": 400,
+        "蒜頭": 20,
+        "食用油": 30,
+        "鹽": 10
+      },
+      "errors": [],
+      "detail": {
+        "status": "ready",
+        "mode": "Ollama qwen3:1.7b",
+        "message": "菜單符合條件。料理完成後可確認扣除列出的用量。",
+        "meal_id": "b62306d742e74ab98e4423b16d211c9e",
+        "recipes": [
+          {
+            "id": "R02",
+            "name": "蒜炒高麗菜",
+            "minutes": 8,
+            "items": [
+              [
+                "高麗菜",
+                120,
+                "公克"
+              ],
+              [
+                "蒜頭",
+                5,
+                "公克"
+              ],
+              [
+                "食用油",
+                5,
+                "毫升"
+              ],
+              [
+                "鹽",
+                1,
+                "公克"
+              ]
+            ],
+            "steps": [
+              "高麗菜洗淨切塊，蒜頭切碎。",
+              "用油炒香蒜末，下菜炒至軟熟，加鹽調味。"
+            ]
+          }
+        ],
+        "recipe_ids": [
+          "R02"
+        ],
+        "servings": 2,
+        "minutes": 8,
+        "required": [
+          {
+            "name": "蒜頭",
+            "quantity": 10,
+            "unit": "公克"
+          },
+          {
+            "name": "食用油",
+            "quantity": 10,
+            "unit": "毫升"
+          },
+          {
+            "name": "高麗菜",
+            "quantity": 240,
+            "unit": "公克"
+          },
+          {
+            "name": "鹽",
+            "quantity": 2,
+            "unit": "公克"
+          }
+        ],
+        "missing": [],
+        "trace": [
+          {
+            "stage": "User Input",
+            "elapsed_ms": 0,
+            "mode": "Ollama qwen3:1.7b",
+            "request": {
+              "servings": 2,
+              "minutes": 12,
+              "dishes": 1,
+              "excluded": [
+                "雞蛋",
+                "板豆腐"
+              ],
+              "priority": [],
+              "shopping": false,
+              "preference": ""
+            },
+            "repair_shortages": true
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "先取得目前庫存，再依排除食材與時間找食譜。"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "arguments": {}
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "revision": 6,
+            "items": [
+              {
+                "name": "板豆腐",
+                "quantity": 300,
+                "unit": "公克"
+              },
+              {
+                "name": "蒜頭",
+                "quantity": 20,
+                "unit": "公克"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 4,
+                "unit": "顆"
+              },
+              {
+                "name": "食用油",
+                "quantity": 30,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 400,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 10,
+                "unit": "公克"
+              }
+            ]
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "arguments": {
+              "excluded": [
+                "雞蛋",
+                "板豆腐"
+              ],
+              "minutes": 12
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "recipe_count": 9,
+            "options": [
+              {
+                "recipe_ids": [
+                  "R02"
+                ],
+                "names": [
+                  "蒜炒高麗菜"
+                ],
+                "missing": [],
+                "minutes": 8,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R12"
+                ],
+                "names": [
+                  "蒜炒菠菜"
+                ],
+                "missing": [
+                  {
+                    "name": "菠菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 8,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R11"
+                ],
+                "names": [
+                  "蒜炒青花菜"
+                ],
+                "missing": [
+                  {
+                    "name": "青花菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 10,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R18"
+                ],
+                "names": [
+                  "高麗菜炒菇"
+                ],
+                "missing": [
+                  {
+                    "name": "杏鮑菇",
+                    "quantity": 160,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 12,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R07"
+                ],
+                "names": [
+                  "醬油杏鮑菇"
+                ],
+                "missing": [
+                  {
+                    "name": "杏鮑菇",
+                    "quantity": 280,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "醬油",
+                    "quantity": 10,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 10,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R30"
+                ],
+                "names": [
+                  "番茄小黃瓜拌菜"
+                ],
+                "missing": [
+                  {
+                    "name": "小黃瓜",
+                    "quantity": 200,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "番茄",
+                    "quantity": 200,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "香油",
+                    "quantity": 6,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 7,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R13"
+                ],
+                "names": [
+                  "芝麻小黃瓜"
+                ],
+                "missing": [
+                  {
+                    "name": "小黃瓜",
+                    "quantity": 240,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "醬油",
+                    "quantity": 10,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "香油",
+                    "quantity": 6,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 8,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R23"
+                ],
+                "names": [
+                  "玉米小黃瓜拌菜"
+                ],
+                "missing": [
+                  {
+                    "name": "小黃瓜",
+                    "quantity": 200,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "罐裝玉米粒",
+                    "quantity": 140,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "香油",
+                    "quantity": 6,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 8,
+                "uses_priority": []
+              }
+            ]
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "選一組候選菜單，交由工具加總並檢查。",
+            "mode": "Ollama qwen3:1.7b"
+          },
+          {
+            "stage": "Model Call",
+            "elapsed_ms": 0,
+            "model": "qwen3:1.7b"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 584,
+            "tool": "validate_meal",
+            "arguments": {
+              "recipe_ids": [
+                "R02"
+              ],
+              "servings": 2
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 584,
+            "tool": "validate_meal",
+            "minutes": 8,
+            "required": [
+              {
+                "name": "蒜頭",
+                "quantity": 10,
+                "unit": "公克"
+              },
+              {
+                "name": "食用油",
+                "quantity": 10,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 240,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 2,
+                "unit": "公克"
+              }
+            ],
+            "missing": []
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 584,
+            "summary": "通過檢查，保存待確認菜單，維持庫存原值。"
+          },
+          {
+            "stage": "Result",
+            "elapsed_ms": 588,
+            "status": "ready",
+            "message": "菜單符合條件。料理完成後可確認扣除列出的用量。",
+            "meal_id": "b62306d742e74ab98e4423b16d211c9e",
+            "recipe_ids": [
+              "R02"
+            ],
+            "servings": 2,
+            "minutes": 8,
+            "required": [
+              {
+                "name": "蒜頭",
+                "quantity": 10,
+                "unit": "公克"
+              },
+              {
+                "name": "食用油",
+                "quantity": 10,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 240,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 2,
+                "unit": "公克"
+              }
+            ],
+            "missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "F04",
+      "case": "T12",
+      "mode": "ollama",
+      "input": "雞蛋與板豆腐恰好可做兩人份",
+      "expected": "ready",
+      "actual": "ready",
+      "outcome": "PASS",
+      "elapsed_ms": 612.304,
+      "stock": {
+        "雞蛋": 2,
+        "板豆腐": 200,
+        "高麗菜": 400,
+        "蒜頭": 20,
+        "食用油": 30,
+        "鹽": 10
+      },
+      "errors": [],
+      "detail": {
+        "status": "ready",
+        "mode": "Ollama qwen3:1.7b",
+        "message": "菜單符合條件。料理完成後可確認扣除列出的用量。",
+        "meal_id": "63ae1c2d30454cb2a1ffe35d076380ba",
+        "recipes": [
+          {
+            "id": "R01",
+            "name": "豆腐炒蛋",
+            "minutes": 10,
+            "items": [
+              [
+                "雞蛋",
+                1,
+                "顆"
+              ],
+              [
+                "板豆腐",
+                100,
+                "公克"
+              ],
+              [
+                "食用油",
+                5,
+                "毫升"
+              ],
+              [
+                "鹽",
+                1,
+                "公克"
+              ]
+            ],
+            "steps": [
+              "豆腐切小丁，雞蛋打散加鹽。",
+              "下油煎豆腐，再加入蛋液翻炒至凝固。"
+            ]
+          }
+        ],
+        "recipe_ids": [
+          "R01"
+        ],
+        "servings": 2,
+        "minutes": 10,
+        "required": [
+          {
+            "name": "板豆腐",
+            "quantity": 200,
+            "unit": "公克"
+          },
+          {
+            "name": "雞蛋",
+            "quantity": 2,
+            "unit": "顆"
+          },
+          {
+            "name": "食用油",
+            "quantity": 10,
+            "unit": "毫升"
+          },
+          {
+            "name": "鹽",
+            "quantity": 2,
+            "unit": "公克"
+          }
+        ],
+        "missing": [],
+        "trace": [
+          {
+            "stage": "User Input",
+            "elapsed_ms": 0,
+            "mode": "Ollama qwen3:1.7b",
+            "request": {
+              "servings": 2,
+              "minutes": 10,
+              "dishes": 1,
+              "excluded": [],
+              "priority": [
+                "板豆腐"
+              ],
+              "shopping": false,
+              "preference": ""
+            },
+            "repair_shortages": true
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "先取得目前庫存，再依排除食材與時間找食譜。"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "arguments": {}
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "revision": 6,
+            "items": [
+              {
+                "name": "板豆腐",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "蒜頭",
+                "quantity": 20,
+                "unit": "公克"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 2,
+                "unit": "顆"
+              },
+              {
+                "name": "食用油",
+                "quantity": 30,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 400,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 10,
+                "unit": "公克"
+              }
+            ]
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "arguments": {
+              "excluded": [],
+              "minutes": 10
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "recipe_count": 9,
+            "options": [
+              {
+                "recipe_ids": [
+                  "R01"
+                ],
+                "names": [
+                  "豆腐炒蛋"
+                ],
+                "missing": [],
+                "minutes": 10,
+                "uses_priority": [
+                  "板豆腐"
+                ]
+              },
+              {
+                "recipe_ids": [
+                  "R02"
+                ],
+                "names": [
+                  "蒜炒高麗菜"
+                ],
+                "missing": [],
+                "minutes": 8,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R12"
+                ],
+                "names": [
+                  "蒜炒菠菜"
+                ],
+                "missing": [
+                  {
+                    "name": "菠菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 8,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R11"
+                ],
+                "names": [
+                  "蒜炒青花菜"
+                ],
+                "missing": [
+                  {
+                    "name": "青花菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 10,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R21"
+                ],
+                "names": [
+                  "玉米炒蛋"
+                ],
+                "missing": [
+                  {
+                    "name": "罐裝玉米粒",
+                    "quantity": 150,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "雞蛋",
+                    "quantity": 2,
+                    "unit": "顆"
+                  }
+                ],
+                "minutes": 9,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R07"
+                ],
+                "names": [
+                  "醬油杏鮑菇"
+                ],
+                "missing": [
+                  {
+                    "name": "杏鮑菇",
+                    "quantity": 280,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "醬油",
+                    "quantity": 10,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 10,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R30"
+                ],
+                "names": [
+                  "番茄小黃瓜拌菜"
+                ],
+                "missing": [
+                  {
+                    "name": "小黃瓜",
+                    "quantity": 200,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "番茄",
+                    "quantity": 200,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "香油",
+                    "quantity": 6,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 7,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R13"
+                ],
+                "names": [
+                  "芝麻小黃瓜"
+                ],
+                "missing": [
+                  {
+                    "name": "小黃瓜",
+                    "quantity": 240,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "醬油",
+                    "quantity": 10,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "香油",
+                    "quantity": 6,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 8,
+                "uses_priority": []
+              }
+            ]
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "選一組候選菜單，交由工具加總並檢查。",
+            "mode": "Ollama qwen3:1.7b"
+          },
+          {
+            "stage": "Model Call",
+            "elapsed_ms": 0,
+            "model": "qwen3:1.7b"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 607,
+            "tool": "validate_meal",
+            "arguments": {
+              "recipe_ids": [
+                "R01"
+              ],
+              "servings": 2
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 607,
+            "tool": "validate_meal",
+            "minutes": 10,
+            "required": [
+              {
+                "name": "板豆腐",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 2,
+                "unit": "顆"
+              },
+              {
+                "name": "食用油",
+                "quantity": 10,
+                "unit": "毫升"
+              },
+              {
+                "name": "鹽",
+                "quantity": 2,
+                "unit": "公克"
+              }
+            ],
+            "missing": []
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 607,
+            "summary": "通過檢查，保存待確認菜單，維持庫存原值。"
+          },
+          {
+            "stage": "Result",
+            "elapsed_ms": 612,
+            "status": "ready",
+            "message": "菜單符合條件。料理完成後可確認扣除列出的用量。",
+            "meal_id": "63ae1c2d30454cb2a1ffe35d076380ba",
+            "recipe_ids": [
+              "R01"
+            ],
+            "servings": 2,
+            "minutes": 10,
+            "required": [
+              {
+                "name": "板豆腐",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 2,
+                "unit": "顆"
+              },
+              {
+                "name": "食用油",
+                "quantity": 10,
+                "unit": "毫升"
+              },
+              {
+                "name": "鹽",
+                "quantity": 2,
+                "unit": "公克"
+              }
+            ],
+            "missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "F05",
+      "case": "T16",
+      "mode": "ollama",
+      "input": "空庫存，允許採買",
+      "expected": "shopping_needed",
+      "actual": "shopping_needed",
+      "outcome": "PASS",
+      "elapsed_ms": 803.276,
+      "stock": {},
+      "errors": [],
+      "detail": {
+        "status": "shopping_needed",
+        "mode": "Ollama qwen3:1.7b",
+        "message": "需補足下列食材才可完成此菜單。",
+        "recipes": [
+          {
+            "id": "R13",
+            "name": "芝麻小黃瓜",
+            "minutes": 8,
+            "items": [
+              [
+                "小黃瓜",
+                120,
+                "公克"
+              ],
+              [
+                "香油",
+                3,
+                "毫升"
+              ],
+              [
+                "醬油",
+                5,
+                "毫升"
+              ]
+            ],
+            "steps": [
+              "小黃瓜洗淨後拍裂，切小段。",
+              "加入香油與醬油拌勻。"
+            ]
+          },
+          {
+            "id": "R30",
+            "name": "番茄小黃瓜拌菜",
+            "minutes": 7,
+            "items": [
+              [
+                "番茄",
+                100,
+                "公克"
+              ],
+              [
+                "小黃瓜",
+                100,
+                "公克"
+              ],
+              [
+                "香油",
+                3,
+                "毫升"
+              ],
+              [
+                "鹽",
+                1,
+                "公克"
+              ]
+            ],
+            "steps": [
+              "洗淨番茄與小黃瓜，切成小塊。",
+              "加鹽和香油拌勻後盛盤。"
+            ]
+          }
+        ],
+        "recipe_ids": [
+          "R13",
+          "R30"
+        ],
+        "servings": 2,
+        "minutes": 15,
+        "required": [
+          {
+            "name": "小黃瓜",
+            "quantity": 440,
+            "unit": "公克"
+          },
+          {
+            "name": "番茄",
+            "quantity": 200,
+            "unit": "公克"
+          },
+          {
+            "name": "醬油",
+            "quantity": 10,
+            "unit": "毫升"
+          },
+          {
+            "name": "香油",
+            "quantity": 12,
+            "unit": "毫升"
+          },
+          {
+            "name": "鹽",
+            "quantity": 2,
+            "unit": "公克"
+          }
+        ],
+        "missing": [
+          {
+            "name": "小黃瓜",
+            "quantity": 440,
+            "unit": "公克"
+          },
+          {
+            "name": "番茄",
+            "quantity": 200,
+            "unit": "公克"
+          },
+          {
+            "name": "醬油",
+            "quantity": 10,
+            "unit": "毫升"
+          },
+          {
+            "name": "香油",
+            "quantity": 12,
+            "unit": "毫升"
+          },
+          {
+            "name": "鹽",
+            "quantity": 2,
+            "unit": "公克"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "User Input",
+            "elapsed_ms": 0,
+            "mode": "Ollama qwen3:1.7b",
+            "request": {
+              "servings": 2,
+              "minutes": 20,
+              "dishes": 2,
+              "excluded": [],
+              "priority": [],
+              "shopping": true,
+              "preference": ""
+            },
+            "repair_shortages": true
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "先取得目前庫存，再依排除食材與時間找食譜。"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "arguments": {}
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "revision": 0,
+            "items": []
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "arguments": {
+              "excluded": [],
+              "minutes": 20
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 1,
+            "tool": "search_recipes",
+            "recipe_count": 29,
+            "options": [
+              {
+                "recipe_ids": [
+                  "R13",
+                  "R30"
+                ],
+                "names": [
+                  "芝麻小黃瓜",
+                  "番茄小黃瓜拌菜"
+                ],
+                "missing": [
+                  {
+                    "name": "小黃瓜",
+                    "quantity": 440,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "番茄",
+                    "quantity": 200,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "醬油",
+                    "quantity": 10,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "香油",
+                    "quantity": 12,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 2,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 15,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R23",
+                  "R30"
+                ],
+                "names": [
+                  "玉米小黃瓜拌菜",
+                  "番茄小黃瓜拌菜"
+                ],
+                "missing": [
+                  {
+                    "name": "小黃瓜",
+                    "quantity": 400,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "番茄",
+                    "quantity": 200,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "罐裝玉米粒",
+                    "quantity": 140,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "香油",
+                    "quantity": 12,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 4,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 15,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R02",
+                  "R12"
+                ],
+                "names": [
+                  "蒜炒高麗菜",
+                  "蒜炒菠菜"
+                ],
+                "missing": [
+                  {
+                    "name": "菠菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "蒜頭",
+                    "quantity": 20,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "食用油",
+                    "quantity": 20,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "高麗菜",
+                    "quantity": 240,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 4,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 16,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R13",
+                  "R23"
+                ],
+                "names": [
+                  "芝麻小黃瓜",
+                  "玉米小黃瓜拌菜"
+                ],
+                "missing": [
+                  {
+                    "name": "小黃瓜",
+                    "quantity": 440,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "罐裝玉米粒",
+                    "quantity": 140,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "醬油",
+                    "quantity": 10,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "香油",
+                    "quantity": 12,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 2,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 16,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R02",
+                  "R11"
+                ],
+                "names": [
+                  "蒜炒高麗菜",
+                  "蒜炒青花菜"
+                ],
+                "missing": [
+                  {
+                    "name": "蒜頭",
+                    "quantity": 20,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "青花菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "食用油",
+                    "quantity": 20,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "高麗菜",
+                    "quantity": 240,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 4,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 18,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R07",
+                  "R13"
+                ],
+                "names": [
+                  "醬油杏鮑菇",
+                  "芝麻小黃瓜"
+                ],
+                "missing": [
+                  {
+                    "name": "小黃瓜",
+                    "quantity": 240,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "杏鮑菇",
+                    "quantity": 280,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "醬油",
+                    "quantity": 20,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "食用油",
+                    "quantity": 10,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "香油",
+                    "quantity": 6,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 18,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R11",
+                  "R12"
+                ],
+                "names": [
+                  "蒜炒青花菜",
+                  "蒜炒菠菜"
+                ],
+                "missing": [
+                  {
+                    "name": "菠菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "蒜頭",
+                    "quantity": 20,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "青花菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "食用油",
+                    "quantity": 20,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 4,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 18,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R01",
+                  "R21"
+                ],
+                "names": [
+                  "豆腐炒蛋",
+                  "玉米炒蛋"
+                ],
+                "missing": [
+                  {
+                    "name": "板豆腐",
+                    "quantity": 200,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "罐裝玉米粒",
+                    "quantity": 150,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "雞蛋",
+                    "quantity": 6,
+                    "unit": "顆"
+                  },
+                  {
+                    "name": "食用油",
+                    "quantity": 20,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 4,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 19,
+                "uses_priority": []
+              }
+            ]
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 1,
+            "summary": "選一組候選菜單，交由工具加總並檢查。",
+            "mode": "Ollama qwen3:1.7b"
+          },
+          {
+            "stage": "Model Call",
+            "elapsed_ms": 1,
+            "model": "qwen3:1.7b"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 803,
+            "tool": "validate_meal",
+            "arguments": {
+              "recipe_ids": [
+                "R13",
+                "R30"
+              ],
+              "servings": 2
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 803,
+            "tool": "validate_meal",
+            "minutes": 15,
+            "required": [
+              {
+                "name": "小黃瓜",
+                "quantity": 440,
+                "unit": "公克"
+              },
+              {
+                "name": "番茄",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "醬油",
+                "quantity": 10,
+                "unit": "毫升"
+              },
+              {
+                "name": "香油",
+                "quantity": 12,
+                "unit": "毫升"
+              },
+              {
+                "name": "鹽",
+                "quantity": 2,
+                "unit": "公克"
+              }
+            ],
+            "missing": [
+              {
+                "name": "小黃瓜",
+                "quantity": 440,
+                "unit": "公克"
+              },
+              {
+                "name": "番茄",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "醬油",
+                "quantity": 10,
+                "unit": "毫升"
+              },
+              {
+                "name": "香油",
+                "quantity": 12,
+                "unit": "毫升"
+              },
+              {
+                "name": "鹽",
+                "quantity": 2,
+                "unit": "公克"
+              }
+            ]
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 803,
+            "summary": "允許採買，提供缺料清單；補登後可重新規劃。"
+          },
+          {
+            "stage": "Result",
+            "elapsed_ms": 803,
+            "status": "shopping_needed",
+            "message": "需補足下列食材才可完成此菜單。",
+            "recipe_ids": [
+              "R13",
+              "R30"
+            ],
+            "servings": 2,
+            "minutes": 15,
+            "required": [
+              {
+                "name": "小黃瓜",
+                "quantity": 440,
+                "unit": "公克"
+              },
+              {
+                "name": "番茄",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "醬油",
+                "quantity": 10,
+                "unit": "毫升"
+              },
+              {
+                "name": "香油",
+                "quantity": 12,
+                "unit": "毫升"
+              },
+              {
+                "name": "鹽",
+                "quantity": 2,
+                "unit": "公克"
+              }
+            ],
+            "missing": [
+              {
+                "name": "小黃瓜",
+                "quantity": 440,
+                "unit": "公克"
+              },
+              {
+                "name": "番茄",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "醬油",
+                "quantity": 10,
+                "unit": "毫升"
+              },
+              {
+                "name": "香油",
+                "quantity": 12,
+                "unit": "毫升"
+              },
+              {
+                "name": "鹽",
+                "quantity": 2,
+                "unit": "公克"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "F06",
+      "case": "T01",
+      "mode": "replay",
+      "input": "首選含缺貨青花菜，禁止採買且有替代組合",
+      "repairs": 1,
+      "expected": "ready",
+      "actual": "ready",
+      "outcome": "PASS",
+      "elapsed_ms": 4.677,
+      "stock": {
+        "雞蛋": 4,
+        "板豆腐": 300,
+        "高麗菜": 400,
+        "蒜頭": 20,
+        "食用油": 30,
+        "鹽": 10
+      },
+      "errors": [],
+      "detail": {
+        "status": "ready",
+        "mode": "Ollama controlled replay",
+        "message": "菜單符合條件。料理完成後可確認扣除列出的用量。",
+        "meal_id": "58a06d2769e54c1f8ca6a1293e414457",
+        "recipes": [
+          {
+            "id": "R01",
+            "name": "豆腐炒蛋",
+            "minutes": 10,
+            "items": [
+              [
+                "雞蛋",
+                1,
+                "顆"
+              ],
+              [
+                "板豆腐",
+                100,
+                "公克"
+              ],
+              [
+                "食用油",
+                5,
+                "毫升"
+              ],
+              [
+                "鹽",
+                1,
+                "公克"
+              ]
+            ],
+            "steps": [
+              "豆腐切小丁，雞蛋打散加鹽。",
+              "下油煎豆腐，再加入蛋液翻炒至凝固。"
+            ]
+          },
+          {
+            "id": "R02",
+            "name": "蒜炒高麗菜",
+            "minutes": 8,
+            "items": [
+              [
+                "高麗菜",
+                120,
+                "公克"
+              ],
+              [
+                "蒜頭",
+                5,
+                "公克"
+              ],
+              [
+                "食用油",
+                5,
+                "毫升"
+              ],
+              [
+                "鹽",
+                1,
+                "公克"
+              ]
+            ],
+            "steps": [
+              "高麗菜洗淨切塊，蒜頭切碎。",
+              "用油炒香蒜末，下菜炒至軟熟，加鹽調味。"
+            ]
+          }
+        ],
+        "recipe_ids": [
+          "R01",
+          "R02"
+        ],
+        "servings": 2,
+        "minutes": 18,
+        "required": [
+          {
+            "name": "板豆腐",
+            "quantity": 200,
+            "unit": "公克"
+          },
+          {
+            "name": "蒜頭",
+            "quantity": 10,
+            "unit": "公克"
+          },
+          {
+            "name": "雞蛋",
+            "quantity": 2,
+            "unit": "顆"
+          },
+          {
+            "name": "食用油",
+            "quantity": 20,
+            "unit": "毫升"
+          },
+          {
+            "name": "高麗菜",
+            "quantity": 240,
+            "unit": "公克"
+          },
+          {
+            "name": "鹽",
+            "quantity": 4,
+            "unit": "公克"
+          }
+        ],
+        "missing": [],
+        "trace": [
+          {
+            "stage": "User Input",
+            "elapsed_ms": 0,
+            "mode": "Ollama controlled replay",
+            "request": {
+              "servings": 2,
+              "minutes": 20,
+              "dishes": 2,
+              "excluded": [],
+              "priority": [
+                "板豆腐"
+              ],
+              "shopping": false,
+              "preference": ""
+            },
+            "repair_shortages": true
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "先取得目前庫存，再依排除食材與時間找食譜。"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "arguments": {}
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "revision": 6,
+            "items": [
+              {
+                "name": "板豆腐",
+                "quantity": 300,
+                "unit": "公克"
+              },
+              {
+                "name": "蒜頭",
+                "quantity": 20,
+                "unit": "公克"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 4,
+                "unit": "顆"
+              },
+              {
+                "name": "食用油",
+                "quantity": 30,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 400,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 10,
+                "unit": "公克"
+              }
+            ]
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "arguments": {
+              "excluded": [],
+              "minutes": 20
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 1,
+            "tool": "search_recipes",
+            "recipe_count": 29,
+            "options": [
+              {
+                "recipe_ids": [
+                  "R01",
+                  "R02"
+                ],
+                "names": [
+                  "豆腐炒蛋",
+                  "蒜炒高麗菜"
+                ],
+                "missing": [],
+                "minutes": 18,
+                "uses_priority": [
+                  "板豆腐"
+                ]
+              },
+              {
+                "recipe_ids": [
+                  "R01",
+                  "R12"
+                ],
+                "names": [
+                  "豆腐炒蛋",
+                  "蒜炒菠菜"
+                ],
+                "missing": [
+                  {
+                    "name": "菠菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 18,
+                "uses_priority": [
+                  "板豆腐"
+                ]
+              },
+              {
+                "recipe_ids": [
+                  "R01",
+                  "R11"
+                ],
+                "names": [
+                  "豆腐炒蛋",
+                  "蒜炒青花菜"
+                ],
+                "missing": [
+                  {
+                    "name": "青花菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 20,
+                "uses_priority": [
+                  "板豆腐"
+                ]
+              },
+              {
+                "recipe_ids": [
+                  "R02",
+                  "R04"
+                ],
+                "names": [
+                  "蒜炒高麗菜",
+                  "香煎豆腐"
+                ],
+                "missing": [
+                  {
+                    "name": "醬油",
+                    "quantity": 10,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 20,
+                "uses_priority": [
+                  "板豆腐"
+                ]
+              },
+              {
+                "recipe_ids": [
+                  "R02",
+                  "R12"
+                ],
+                "names": [
+                  "蒜炒高麗菜",
+                  "蒜炒菠菜"
+                ],
+                "missing": [
+                  {
+                    "name": "菠菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 16,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R02",
+                  "R21"
+                ],
+                "names": [
+                  "蒜炒高麗菜",
+                  "玉米炒蛋"
+                ],
+                "missing": [
+                  {
+                    "name": "罐裝玉米粒",
+                    "quantity": 150,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 17,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R02",
+                  "R11"
+                ],
+                "names": [
+                  "蒜炒高麗菜",
+                  "蒜炒青花菜"
+                ],
+                "missing": [
+                  {
+                    "name": "青花菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 18,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R02",
+                  "R05"
+                ],
+                "names": [
+                  "蒜炒高麗菜",
+                  "洋蔥炒蛋"
+                ],
+                "missing": [
+                  {
+                    "name": "洋蔥",
+                    "quantity": 160,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 19,
+                "uses_priority": []
+              }
+            ]
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 1,
+            "summary": "選一組候選菜單，交由工具加總並檢查。",
+            "mode": "Ollama controlled replay"
+          },
+          {
+            "stage": "Model Call",
+            "elapsed_ms": 1,
+            "model": "controlled replay"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 1,
+            "tool": "validate_meal",
+            "arguments": {
+              "recipe_ids": [
+                "R01",
+                "R11"
+              ],
+              "servings": 2
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 1,
+            "tool": "validate_meal",
+            "minutes": 20,
+            "required": [
+              {
+                "name": "板豆腐",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "蒜頭",
+                "quantity": 10,
+                "unit": "公克"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 2,
+                "unit": "顆"
+              },
+              {
+                "name": "青花菜",
+                "quantity": 300,
+                "unit": "公克"
+              },
+              {
+                "name": "食用油",
+                "quantity": 20,
+                "unit": "毫升"
+              },
+              {
+                "name": "鹽",
+                "quantity": 4,
+                "unit": "公克"
+              }
+            ],
+            "missing": [
+              {
+                "name": "青花菜",
+                "quantity": 300,
+                "unit": "公克"
+              }
+            ]
+          },
+          {
+            "stage": "Repair",
+            "elapsed_ms": 1,
+            "reason": "stock_shortage",
+            "rejected_ids": [
+              "R01",
+              "R11"
+            ],
+            "missing": [
+              {
+                "name": "青花菜",
+                "quantity": 300,
+                "unit": "公克"
+              }
+            ],
+            "replacement_ids": [
+              "R01",
+              "R02"
+            ],
+            "summary": "從原候選選第一組食材齊全的菜單，再驗證一次。"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 1,
+            "tool": "validate_meal",
+            "arguments": {
+              "recipe_ids": [
+                "R01",
+                "R02"
+              ],
+              "servings": 2
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 1,
+            "tool": "validate_meal",
+            "minutes": 18,
+            "required": [
+              {
+                "name": "板豆腐",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "蒜頭",
+                "quantity": 10,
+                "unit": "公克"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 2,
+                "unit": "顆"
+              },
+              {
+                "name": "食用油",
+                "quantity": 20,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 240,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 4,
+                "unit": "公克"
+              }
+            ],
+            "missing": []
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 1,
+            "summary": "通過檢查，保存待確認菜單，維持庫存原值。"
+          },
+          {
+            "stage": "Result",
+            "elapsed_ms": 4,
+            "status": "ready",
+            "message": "菜單符合條件。料理完成後可確認扣除列出的用量。",
+            "meal_id": "58a06d2769e54c1f8ca6a1293e414457",
+            "recipe_ids": [
+              "R01",
+              "R02"
+            ],
+            "servings": 2,
+            "minutes": 18,
+            "required": [
+              {
+                "name": "板豆腐",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "蒜頭",
+                "quantity": 10,
+                "unit": "公克"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 2,
+                "unit": "顆"
+              },
+              {
+                "name": "食用油",
+                "quantity": 20,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 240,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 4,
+                "unit": "公克"
+              }
+            ],
+            "missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "F07",
+      "case": "T06",
+      "mode": "replay",
+      "input": "兩道合計用油超出庫存，仍有替代組合",
+      "repairs": 1,
+      "expected": "ready",
+      "actual": "ready",
+      "outcome": "PASS",
+      "elapsed_ms": 4.875,
+      "stock": {
+        "雞蛋": 4,
+        "板豆腐": 300,
+        "高麗菜": 400,
+        "蒜頭": 20,
+        "食用油": 10,
+        "鹽": 10,
+        "醬油": 20
+      },
+      "errors": [],
+      "detail": {
+        "status": "ready",
+        "mode": "Ollama controlled replay",
+        "message": "菜單符合條件。料理完成後可確認扣除列出的用量。",
+        "meal_id": "473a4af53d7a4cbbbf45a9551c70fd0a",
+        "recipes": [
+          {
+            "id": "R01",
+            "name": "豆腐炒蛋",
+            "minutes": 10,
+            "items": [
+              [
+                "雞蛋",
+                1,
+                "顆"
+              ],
+              [
+                "板豆腐",
+                100,
+                "公克"
+              ],
+              [
+                "食用油",
+                5,
+                "毫升"
+              ],
+              [
+                "鹽",
+                1,
+                "公克"
+              ]
+            ],
+            "steps": [
+              "豆腐切小丁，雞蛋打散加鹽。",
+              "下油煎豆腐，再加入蛋液翻炒至凝固。"
+            ]
+          },
+          {
+            "id": "R10",
+            "name": "高麗菜蛋花湯",
+            "minutes": 12,
+            "items": [
+              [
+                "高麗菜",
+                100,
+                "公克"
+              ],
+              [
+                "雞蛋",
+                1,
+                "顆"
+              ],
+              [
+                "鹽",
+                1,
+                "公克"
+              ]
+            ],
+            "steps": [
+              "用水煮熟高麗菜。",
+              "水滾時淋入蛋液，煮熟後加鹽。"
+            ]
+          }
+        ],
+        "recipe_ids": [
+          "R01",
+          "R10"
+        ],
+        "servings": 2,
+        "minutes": 22,
+        "required": [
+          {
+            "name": "板豆腐",
+            "quantity": 200,
+            "unit": "公克"
+          },
+          {
+            "name": "雞蛋",
+            "quantity": 4,
+            "unit": "顆"
+          },
+          {
+            "name": "食用油",
+            "quantity": 10,
+            "unit": "毫升"
+          },
+          {
+            "name": "高麗菜",
+            "quantity": 200,
+            "unit": "公克"
+          },
+          {
+            "name": "鹽",
+            "quantity": 4,
+            "unit": "公克"
+          }
+        ],
+        "missing": [],
+        "trace": [
+          {
+            "stage": "User Input",
+            "elapsed_ms": 0,
+            "mode": "Ollama controlled replay",
+            "request": {
+              "servings": 2,
+              "minutes": 24,
+              "dishes": 2,
+              "excluded": [],
+              "priority": [
+                "板豆腐"
+              ],
+              "shopping": false,
+              "preference": ""
+            },
+            "repair_shortages": true
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "先取得目前庫存，再依排除食材與時間找食譜。"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "arguments": {}
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "revision": 7,
+            "items": [
+              {
+                "name": "板豆腐",
+                "quantity": 300,
+                "unit": "公克"
+              },
+              {
+                "name": "蒜頭",
+                "quantity": 20,
+                "unit": "公克"
+              },
+              {
+                "name": "醬油",
+                "quantity": 20,
+                "unit": "毫升"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 4,
+                "unit": "顆"
+              },
+              {
+                "name": "食用油",
+                "quantity": 10,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 400,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 10,
+                "unit": "公克"
+              }
+            ]
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "arguments": {
+              "excluded": [],
+              "minutes": 24
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 2,
+            "tool": "search_recipes",
+            "recipe_count": 30,
+            "options": [
+              {
+                "recipe_ids": [
+                  "R01",
+                  "R10"
+                ],
+                "names": [
+                  "豆腐炒蛋",
+                  "高麗菜蛋花湯"
+                ],
+                "missing": [],
+                "minutes": 22,
+                "uses_priority": [
+                  "板豆腐"
+                ]
+              },
+              {
+                "recipe_ids": [
+                  "R04",
+                  "R10"
+                ],
+                "names": [
+                  "香煎豆腐",
+                  "高麗菜蛋花湯"
+                ],
+                "missing": [],
+                "minutes": 24,
+                "uses_priority": [
+                  "板豆腐"
+                ]
+              },
+              {
+                "recipe_ids": [
+                  "R01",
+                  "R02"
+                ],
+                "names": [
+                  "豆腐炒蛋",
+                  "蒜炒高麗菜"
+                ],
+                "missing": [
+                  {
+                    "name": "食用油",
+                    "quantity": 10,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 18,
+                "uses_priority": [
+                  "板豆腐"
+                ]
+              },
+              {
+                "recipe_ids": [
+                  "R02",
+                  "R04"
+                ],
+                "names": [
+                  "蒜炒高麗菜",
+                  "香煎豆腐"
+                ],
+                "missing": [
+                  {
+                    "name": "食用油",
+                    "quantity": 10,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 20,
+                "uses_priority": [
+                  "板豆腐"
+                ]
+              },
+              {
+                "recipe_ids": [
+                  "R02",
+                  "R22"
+                ],
+                "names": [
+                  "蒜炒高麗菜",
+                  "玉米豆腐湯"
+                ],
+                "missing": [
+                  {
+                    "name": "罐裝玉米粒",
+                    "quantity": 150,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 21,
+                "uses_priority": [
+                  "板豆腐"
+                ]
+              },
+              {
+                "recipe_ids": [
+                  "R21",
+                  "R22"
+                ],
+                "names": [
+                  "玉米炒蛋",
+                  "玉米豆腐湯"
+                ],
+                "missing": [
+                  {
+                    "name": "罐裝玉米粒",
+                    "quantity": 300,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 22,
+                "uses_priority": [
+                  "板豆腐"
+                ]
+              },
+              {
+                "recipe_ids": [
+                  "R02",
+                  "R29"
+                ],
+                "names": [
+                  "蒜炒高麗菜",
+                  "高麗菜豆腐湯"
+                ],
+                "missing": [
+                  {
+                    "name": "高麗菜",
+                    "quantity": 80,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 23,
+                "uses_priority": [
+                  "板豆腐"
+                ]
+              },
+              {
+                "recipe_ids": [
+                  "R12",
+                  "R29"
+                ],
+                "names": [
+                  "蒜炒菠菜",
+                  "高麗菜豆腐湯"
+                ],
+                "missing": [
+                  {
+                    "name": "菠菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 23,
+                "uses_priority": [
+                  "板豆腐"
+                ]
+              }
+            ]
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 2,
+            "summary": "選一組候選菜單，交由工具加總並檢查。",
+            "mode": "Ollama controlled replay"
+          },
+          {
+            "stage": "Model Call",
+            "elapsed_ms": 2,
+            "model": "controlled replay"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 2,
+            "tool": "validate_meal",
+            "arguments": {
+              "recipe_ids": [
+                "R01",
+                "R02"
+              ],
+              "servings": 2
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 2,
+            "tool": "validate_meal",
+            "minutes": 18,
+            "required": [
+              {
+                "name": "板豆腐",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "蒜頭",
+                "quantity": 10,
+                "unit": "公克"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 2,
+                "unit": "顆"
+              },
+              {
+                "name": "食用油",
+                "quantity": 20,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 240,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 4,
+                "unit": "公克"
+              }
+            ],
+            "missing": [
+              {
+                "name": "食用油",
+                "quantity": 10,
+                "unit": "毫升"
+              }
+            ]
+          },
+          {
+            "stage": "Repair",
+            "elapsed_ms": 2,
+            "reason": "stock_shortage",
+            "rejected_ids": [
+              "R01",
+              "R02"
+            ],
+            "missing": [
+              {
+                "name": "食用油",
+                "quantity": 10,
+                "unit": "毫升"
+              }
+            ],
+            "replacement_ids": [
+              "R01",
+              "R10"
+            ],
+            "summary": "從原候選選第一組食材齊全的菜單，再驗證一次。"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 2,
+            "tool": "validate_meal",
+            "arguments": {
+              "recipe_ids": [
+                "R01",
+                "R10"
+              ],
+              "servings": 2
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 2,
+            "tool": "validate_meal",
+            "minutes": 22,
+            "required": [
+              {
+                "name": "板豆腐",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 4,
+                "unit": "顆"
+              },
+              {
+                "name": "食用油",
+                "quantity": 10,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 4,
+                "unit": "公克"
+              }
+            ],
+            "missing": []
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 2,
+            "summary": "通過檢查，保存待確認菜單，維持庫存原值。"
+          },
+          {
+            "stage": "Result",
+            "elapsed_ms": 5,
+            "status": "ready",
+            "message": "菜單符合條件。料理完成後可確認扣除列出的用量。",
+            "meal_id": "473a4af53d7a4cbbbf45a9551c70fd0a",
+            "recipe_ids": [
+              "R01",
+              "R10"
+            ],
+            "servings": 2,
+            "minutes": 22,
+            "required": [
+              {
+                "name": "板豆腐",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 4,
+                "unit": "顆"
+              },
+              {
+                "name": "食用油",
+                "quantity": 10,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 4,
+                "unit": "公克"
+              }
+            ],
+            "missing": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "F08",
+      "case": "T14",
+      "mode": "rules",
+      "input": "空庫存且禁止採買",
+      "expected": "insufficient_stock",
+      "actual": "insufficient_stock",
+      "outcome": "PASS",
+      "elapsed_ms": 1.508,
+      "stock": {},
+      "errors": [],
+      "detail": {
+        "status": "insufficient_stock",
+        "mode": "離線規則",
+        "message": "所選菜單庫存不足。可補登庫存、改選條件，或允許採買。",
+        "missing": [
+          {
+            "name": "小黃瓜",
+            "quantity": 440,
+            "unit": "公克"
+          },
+          {
+            "name": "番茄",
+            "quantity": 200,
+            "unit": "公克"
+          },
+          {
+            "name": "醬油",
+            "quantity": 10,
+            "unit": "毫升"
+          },
+          {
+            "name": "香油",
+            "quantity": 12,
+            "unit": "毫升"
+          },
+          {
+            "name": "鹽",
+            "quantity": 2,
+            "unit": "公克"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "User Input",
+            "elapsed_ms": 0,
+            "mode": "離線規則",
+            "request": {
+              "servings": 2,
+              "minutes": 20,
+              "dishes": 2,
+              "excluded": [],
+              "priority": [],
+              "shopping": false,
+              "preference": ""
+            },
+            "repair_shortages": true
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "先取得目前庫存，再依排除食材與時間找食譜。"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "arguments": {}
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "revision": 0,
+            "items": []
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "arguments": {
+              "excluded": [],
+              "minutes": 20
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 1,
+            "tool": "search_recipes",
+            "recipe_count": 29,
+            "options": [
+              {
+                "recipe_ids": [
+                  "R13",
+                  "R30"
+                ],
+                "names": [
+                  "芝麻小黃瓜",
+                  "番茄小黃瓜拌菜"
+                ],
+                "missing": [
+                  {
+                    "name": "小黃瓜",
+                    "quantity": 440,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "番茄",
+                    "quantity": 200,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "醬油",
+                    "quantity": 10,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "香油",
+                    "quantity": 12,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 2,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 15,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R23",
+                  "R30"
+                ],
+                "names": [
+                  "玉米小黃瓜拌菜",
+                  "番茄小黃瓜拌菜"
+                ],
+                "missing": [
+                  {
+                    "name": "小黃瓜",
+                    "quantity": 400,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "番茄",
+                    "quantity": 200,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "罐裝玉米粒",
+                    "quantity": 140,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "香油",
+                    "quantity": 12,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 4,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 15,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R02",
+                  "R12"
+                ],
+                "names": [
+                  "蒜炒高麗菜",
+                  "蒜炒菠菜"
+                ],
+                "missing": [
+                  {
+                    "name": "菠菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "蒜頭",
+                    "quantity": 20,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "食用油",
+                    "quantity": 20,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "高麗菜",
+                    "quantity": 240,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 4,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 16,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R13",
+                  "R23"
+                ],
+                "names": [
+                  "芝麻小黃瓜",
+                  "玉米小黃瓜拌菜"
+                ],
+                "missing": [
+                  {
+                    "name": "小黃瓜",
+                    "quantity": 440,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "罐裝玉米粒",
+                    "quantity": 140,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "醬油",
+                    "quantity": 10,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "香油",
+                    "quantity": 12,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 2,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 16,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R02",
+                  "R11"
+                ],
+                "names": [
+                  "蒜炒高麗菜",
+                  "蒜炒青花菜"
+                ],
+                "missing": [
+                  {
+                    "name": "蒜頭",
+                    "quantity": 20,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "青花菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "食用油",
+                    "quantity": 20,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "高麗菜",
+                    "quantity": 240,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 4,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 18,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R07",
+                  "R13"
+                ],
+                "names": [
+                  "醬油杏鮑菇",
+                  "芝麻小黃瓜"
+                ],
+                "missing": [
+                  {
+                    "name": "小黃瓜",
+                    "quantity": 240,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "杏鮑菇",
+                    "quantity": 280,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "醬油",
+                    "quantity": 20,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "食用油",
+                    "quantity": 10,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "香油",
+                    "quantity": 6,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 18,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R11",
+                  "R12"
+                ],
+                "names": [
+                  "蒜炒青花菜",
+                  "蒜炒菠菜"
+                ],
+                "missing": [
+                  {
+                    "name": "菠菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "蒜頭",
+                    "quantity": 20,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "青花菜",
+                    "quantity": 300,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "食用油",
+                    "quantity": 20,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 4,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 18,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R01",
+                  "R21"
+                ],
+                "names": [
+                  "豆腐炒蛋",
+                  "玉米炒蛋"
+                ],
+                "missing": [
+                  {
+                    "name": "板豆腐",
+                    "quantity": 200,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "罐裝玉米粒",
+                    "quantity": 150,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "雞蛋",
+                    "quantity": 6,
+                    "unit": "顆"
+                  },
+                  {
+                    "name": "食用油",
+                    "quantity": 20,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 4,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 19,
+                "uses_priority": []
+              }
+            ]
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 1,
+            "summary": "選一組候選菜單，交由工具加總並檢查。",
+            "mode": "離線規則"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 1,
+            "tool": "validate_meal",
+            "arguments": {
+              "recipe_ids": [
+                "R13",
+                "R30"
+              ],
+              "servings": 2
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 1,
+            "tool": "validate_meal",
+            "minutes": 15,
+            "required": [
+              {
+                "name": "小黃瓜",
+                "quantity": 440,
+                "unit": "公克"
+              },
+              {
+                "name": "番茄",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "醬油",
+                "quantity": 10,
+                "unit": "毫升"
+              },
+              {
+                "name": "香油",
+                "quantity": 12,
+                "unit": "毫升"
+              },
+              {
+                "name": "鹽",
+                "quantity": 2,
+                "unit": "公克"
+              }
+            ],
+            "missing": [
+              {
+                "name": "小黃瓜",
+                "quantity": 440,
+                "unit": "公克"
+              },
+              {
+                "name": "番茄",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "醬油",
+                "quantity": 10,
+                "unit": "毫升"
+              },
+              {
+                "name": "香油",
+                "quantity": 12,
+                "unit": "毫升"
+              },
+              {
+                "name": "鹽",
+                "quantity": 2,
+                "unit": "公克"
+              }
+            ]
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 1,
+            "summary": "所選菜單缺料且禁止採買，停止規劃。"
+          },
+          {
+            "stage": "Result",
+            "elapsed_ms": 1,
+            "status": "insufficient_stock",
+            "message": "所選菜單庫存不足。可補登庫存、改選條件，或允許採買。",
+            "missing": [
+              {
+                "name": "小黃瓜",
+                "quantity": 440,
+                "unit": "公克"
+              },
+              {
+                "name": "番茄",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "醬油",
+                "quantity": 10,
+                "unit": "毫升"
+              },
+              {
+                "name": "香油",
+                "quantity": 12,
+                "unit": "毫升"
+              },
+              {
+                "name": "鹽",
+                "quantity": 2,
+                "unit": "公克"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "F09",
+      "case": "T15",
+      "mode": "rules",
+      "input": "只有雞蛋，沒有可行組合",
+      "expected": "insufficient_stock",
+      "actual": "insufficient_stock",
+      "outcome": "PASS",
+      "elapsed_ms": 0.593,
+      "stock": {
+        "雞蛋": 10
+      },
+      "errors": [],
+      "detail": {
+        "status": "insufficient_stock",
+        "mode": "離線規則",
+        "message": "所選菜單庫存不足。可補登庫存、改選條件，或允許採買。",
+        "missing": [
+          {
+            "name": "高麗菜",
+            "quantity": 100,
+            "unit": "公克"
+          },
+          {
+            "name": "鹽",
+            "quantity": 1,
+            "unit": "公克"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "User Input",
+            "elapsed_ms": 0,
+            "mode": "離線規則",
+            "request": {
+              "servings": 1,
+              "minutes": 20,
+              "dishes": 1,
+              "excluded": [],
+              "priority": [],
+              "shopping": false,
+              "preference": ""
+            },
+            "repair_shortages": true
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "先取得目前庫存，再依排除食材與時間找食譜。"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "arguments": {}
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "revision": 1,
+            "items": [
+              {
+                "name": "雞蛋",
+                "quantity": 10,
+                "unit": "顆"
+              }
+            ]
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "arguments": {
+              "excluded": [],
+              "minutes": 20
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "recipe_count": 29,
+            "options": [
+              {
+                "recipe_ids": [
+                  "R10"
+                ],
+                "names": [
+                  "高麗菜蛋花湯"
+                ],
+                "missing": [
+                  {
+                    "name": "高麗菜",
+                    "quantity": 100,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 1,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 12,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R13"
+                ],
+                "names": [
+                  "芝麻小黃瓜"
+                ],
+                "missing": [
+                  {
+                    "name": "小黃瓜",
+                    "quantity": 120,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "醬油",
+                    "quantity": 5,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "香油",
+                    "quantity": 3,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 8,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R21"
+                ],
+                "names": [
+                  "玉米炒蛋"
+                ],
+                "missing": [
+                  {
+                    "name": "罐裝玉米粒",
+                    "quantity": 75,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "食用油",
+                    "quantity": 5,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 1,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 9,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R01"
+                ],
+                "names": [
+                  "豆腐炒蛋"
+                ],
+                "missing": [
+                  {
+                    "name": "板豆腐",
+                    "quantity": 100,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "食用油",
+                    "quantity": 5,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 1,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 10,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R07"
+                ],
+                "names": [
+                  "醬油杏鮑菇"
+                ],
+                "missing": [
+                  {
+                    "name": "杏鮑菇",
+                    "quantity": 140,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "醬油",
+                    "quantity": 5,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "食用油",
+                    "quantity": 5,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 10,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R05"
+                ],
+                "names": [
+                  "洋蔥炒蛋"
+                ],
+                "missing": [
+                  {
+                    "name": "洋蔥",
+                    "quantity": 80,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "食用油",
+                    "quantity": 5,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 1,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 11,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R06"
+                ],
+                "names": [
+                  "胡蘿蔔炒蛋"
+                ],
+                "missing": [
+                  {
+                    "name": "胡蘿蔔",
+                    "quantity": 75,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "食用油",
+                    "quantity": 5,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "鹽",
+                    "quantity": 1,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 11,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R24"
+                ],
+                "names": [
+                  "蛋炒飯"
+                ],
+                "missing": [
+                  {
+                    "name": "熟白飯",
+                    "quantity": 180,
+                    "unit": "公克"
+                  },
+                  {
+                    "name": "醬油",
+                    "quantity": 5,
+                    "unit": "毫升"
+                  },
+                  {
+                    "name": "食用油",
+                    "quantity": 8,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 11,
+                "uses_priority": []
+              }
+            ]
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "選一組候選菜單，交由工具加總並檢查。",
+            "mode": "離線規則"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "validate_meal",
+            "arguments": {
+              "recipe_ids": [
+                "R10"
+              ],
+              "servings": 1
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "validate_meal",
+            "minutes": 12,
+            "required": [
+              {
+                "name": "雞蛋",
+                "quantity": 1,
+                "unit": "顆"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 100,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 1,
+                "unit": "公克"
+              }
+            ],
+            "missing": [
+              {
+                "name": "高麗菜",
+                "quantity": 100,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 1,
+                "unit": "公克"
+              }
+            ]
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "所選菜單缺料且禁止採買，停止規劃。"
+          },
+          {
+            "stage": "Result",
+            "elapsed_ms": 0,
+            "status": "insufficient_stock",
+            "message": "所選菜單庫存不足。可補登庫存、改選條件，或允許採買。",
+            "missing": [
+              {
+                "name": "高麗菜",
+                "quantity": 100,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 1,
+                "unit": "公克"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "F10",
+      "case": "T18",
+      "mode": "rules",
+      "input": "3 分鐘內要求兩道菜",
+      "expected": "no_candidates",
+      "actual": "no_candidates",
+      "outcome": "PASS",
+      "elapsed_ms": 0.514,
+      "stock": {
+        "雞蛋": 4,
+        "板豆腐": 300,
+        "高麗菜": 400,
+        "蒜頭": 20,
+        "食用油": 30,
+        "鹽": 10
+      },
+      "errors": [],
+      "detail": {
+        "status": "no_candidates",
+        "mode": "離線規則",
+        "message": "找不到符合條件的菜單。請增加時間、減少道數或調整排除項目。",
+        "trace": [
+          {
+            "stage": "User Input",
+            "elapsed_ms": 0,
+            "mode": "離線規則",
+            "request": {
+              "servings": 2,
+              "minutes": 3,
+              "dishes": 2,
+              "excluded": [],
+              "priority": [],
+              "shopping": false,
+              "preference": ""
+            },
+            "repair_shortages": true
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "先取得目前庫存，再依排除食材與時間找食譜。"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "arguments": {}
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "revision": 6,
+            "items": [
+              {
+                "name": "板豆腐",
+                "quantity": 300,
+                "unit": "公克"
+              },
+              {
+                "name": "蒜頭",
+                "quantity": 20,
+                "unit": "公克"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 4,
+                "unit": "顆"
+              },
+              {
+                "name": "食用油",
+                "quantity": 30,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 400,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 10,
+                "unit": "公克"
+              }
+            ]
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "arguments": {
+              "excluded": [],
+              "minutes": 3
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "recipe_count": 0,
+            "options": []
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "時間或排除限制下湊不出指定道數。"
+          },
+          {
+            "stage": "Result",
+            "elapsed_ms": 0,
+            "status": "no_candidates",
+            "message": "找不到符合條件的菜單。請增加時間、減少道數或調整排除項目。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F11",
+      "case": "T19",
+      "mode": "rules",
+      "input": "7 分鐘內排除番茄，查無候選",
+      "expected": "no_candidates",
+      "actual": "no_candidates",
+      "outcome": "PASS",
+      "elapsed_ms": 0.443,
+      "stock": {
+        "雞蛋": 4,
+        "板豆腐": 300,
+        "高麗菜": 400,
+        "蒜頭": 20,
+        "食用油": 30,
+        "鹽": 10
+      },
+      "errors": [],
+      "detail": {
+        "status": "no_candidates",
+        "mode": "離線規則",
+        "message": "找不到符合條件的菜單。請增加時間、減少道數或調整排除項目。",
+        "trace": [
+          {
+            "stage": "User Input",
+            "elapsed_ms": 0,
+            "mode": "離線規則",
+            "request": {
+              "servings": 1,
+              "minutes": 7,
+              "dishes": 1,
+              "excluded": [
+                "番茄"
+              ],
+              "priority": [],
+              "shopping": false,
+              "preference": ""
+            },
+            "repair_shortages": true
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "先取得目前庫存，再依排除食材與時間找食譜。"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "arguments": {}
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "revision": 6,
+            "items": [
+              {
+                "name": "板豆腐",
+                "quantity": 300,
+                "unit": "公克"
+              },
+              {
+                "name": "蒜頭",
+                "quantity": 20,
+                "unit": "公克"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 4,
+                "unit": "顆"
+              },
+              {
+                "name": "食用油",
+                "quantity": 30,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 400,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 10,
+                "unit": "公克"
+              }
+            ]
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "arguments": {
+              "excluded": [
+                "番茄"
+              ],
+              "minutes": 7
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "recipe_count": 0,
+            "options": []
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "時間或排除限制下湊不出指定道數。"
+          },
+          {
+            "stage": "Result",
+            "elapsed_ms": 0,
+            "status": "no_candidates",
+            "message": "找不到符合條件的菜單。請增加時間、減少道數或調整排除項目。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F12",
+      "case": "T20",
+      "mode": "rules",
+      "input": "送出超出範圍的三人餐",
+      "expected": "error",
+      "actual": "error",
+      "outcome": "PASS",
+      "elapsed_ms": 0.345,
+      "stock": {
+        "雞蛋": 4,
+        "板豆腐": 300,
+        "高麗菜": 400,
+        "蒜頭": 20,
+        "食用油": 30,
+        "鹽": 10
+      },
+      "errors": [],
+      "detail": {
+        "status": "error",
+        "mode": "離線規則",
+        "message": "請選 1～2 人和 1～2 道菜。",
+        "trace": [
+          {
+            "stage": "User Input",
+            "elapsed_ms": 0,
+            "mode": "離線規則",
+            "request": {
+              "servings": 3,
+              "minutes": 20,
+              "dishes": 1,
+              "excluded": [],
+              "priority": [],
+              "shopping": false,
+              "preference": ""
+            },
+            "repair_shortages": true
+          },
+          {
+            "stage": "Error",
+            "elapsed_ms": 0,
+            "message": "請選 1～2 人和 1～2 道菜。"
+          },
+          {
+            "stage": "Result",
+            "elapsed_ms": 0,
+            "status": "error",
+            "message": "請選 1～2 人和 1～2 道菜。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F13",
+      "case": "T17",
+      "mode": "rules",
+      "input": "允許採買且缺香油，列出缺料",
+      "expected": "shopping_needed",
+      "actual": "shopping_needed",
+      "outcome": "PASS",
+      "elapsed_ms": 0.526,
+      "stock": {
+        "小黃瓜": 200,
+        "番茄": 200,
+        "鹽": 5
+      },
+      "errors": [],
+      "detail": {
+        "status": "shopping_needed",
+        "mode": "離線規則",
+        "message": "需補足下列食材才可完成此菜單。",
+        "recipes": [
+          {
+            "id": "R30",
+            "name": "番茄小黃瓜拌菜",
+            "minutes": 7,
+            "items": [
+              [
+                "番茄",
+                100,
+                "公克"
+              ],
+              [
+                "小黃瓜",
+                100,
+                "公克"
+              ],
+              [
+                "香油",
+                3,
+                "毫升"
+              ],
+              [
+                "鹽",
+                1,
+                "公克"
+              ]
+            ],
+            "steps": [
+              "洗淨番茄與小黃瓜，切成小塊。",
+              "加鹽和香油拌勻後盛盤。"
+            ]
+          }
+        ],
+        "recipe_ids": [
+          "R30"
+        ],
+        "servings": 1,
+        "minutes": 7,
+        "required": [
+          {
+            "name": "小黃瓜",
+            "quantity": 100,
+            "unit": "公克"
+          },
+          {
+            "name": "番茄",
+            "quantity": 100,
+            "unit": "公克"
+          },
+          {
+            "name": "香油",
+            "quantity": 3,
+            "unit": "毫升"
+          },
+          {
+            "name": "鹽",
+            "quantity": 1,
+            "unit": "公克"
+          }
+        ],
+        "missing": [
+          {
+            "name": "香油",
+            "quantity": 3,
+            "unit": "毫升"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "User Input",
+            "elapsed_ms": 0,
+            "mode": "離線規則",
+            "request": {
+              "servings": 1,
+              "minutes": 7,
+              "dishes": 1,
+              "excluded": [],
+              "priority": [],
+              "shopping": true,
+              "preference": ""
+            },
+            "repair_shortages": true
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "先取得目前庫存，再依排除食材與時間找食譜。"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "arguments": {}
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "revision": 3,
+            "items": [
+              {
+                "name": "小黃瓜",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "番茄",
+                "quantity": 200,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 5,
+                "unit": "公克"
+              }
+            ]
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "arguments": {
+              "excluded": [],
+              "minutes": 7
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "recipe_count": 1,
+            "options": [
+              {
+                "recipe_ids": [
+                  "R30"
+                ],
+                "names": [
+                  "番茄小黃瓜拌菜"
+                ],
+                "missing": [
+                  {
+                    "name": "香油",
+                    "quantity": 3,
+                    "unit": "毫升"
+                  }
+                ],
+                "minutes": 7,
+                "uses_priority": []
+              }
+            ]
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "選一組候選菜單，交由工具加總並檢查。",
+            "mode": "離線規則"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "validate_meal",
+            "arguments": {
+              "recipe_ids": [
+                "R30"
+              ],
+              "servings": 1
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "validate_meal",
+            "minutes": 7,
+            "required": [
+              {
+                "name": "小黃瓜",
+                "quantity": 100,
+                "unit": "公克"
+              },
+              {
+                "name": "番茄",
+                "quantity": 100,
+                "unit": "公克"
+              },
+              {
+                "name": "香油",
+                "quantity": 3,
+                "unit": "毫升"
+              },
+              {
+                "name": "鹽",
+                "quantity": 1,
+                "unit": "公克"
+              }
+            ],
+            "missing": [
+              {
+                "name": "香油",
+                "quantity": 3,
+                "unit": "毫升"
+              }
+            ]
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "允許採買，提供缺料清單；補登後可重新規劃。"
+          },
+          {
+            "stage": "Result",
+            "elapsed_ms": 0,
+            "status": "shopping_needed",
+            "message": "需補足下列食材才可完成此菜單。",
+            "recipe_ids": [
+              "R30"
+            ],
+            "servings": 1,
+            "minutes": 7,
+            "required": [
+              {
+                "name": "小黃瓜",
+                "quantity": 100,
+                "unit": "公克"
+              },
+              {
+                "name": "番茄",
+                "quantity": 100,
+                "unit": "公克"
+              },
+              {
+                "name": "香油",
+                "quantity": 3,
+                "unit": "毫升"
+              },
+              {
+                "name": "鹽",
+                "quantity": 1,
+                "unit": "公克"
+              }
+            ],
+            "missing": [
+              {
+                "name": "香油",
+                "quantity": 3,
+                "unit": "毫升"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "F14",
+      "mode": "workflow",
+      "action": "confirm",
+      "input": "可行菜單確認後重開資料庫",
+      "expected": "confirmed_and_persisted",
+      "actual": "confirmed_and_persisted",
+      "outcome": "PASS",
+      "elapsed_ms": 8.408,
+      "stock": {
+        "雞蛋": 4,
+        "板豆腐": 300,
+        "高麗菜": 400,
+        "蒜頭": 20,
+        "食用油": 30,
+        "鹽": 10
+      },
+      "errors": [],
+      "detail": {
+        "confirmation": {
+          "status": "confirmed",
+          "deducted": [
+            {
+              "name": "板豆腐",
+              "quantity": 200,
+              "unit": "公克"
+            },
+            {
+              "name": "蒜頭",
+              "quantity": 10,
+              "unit": "公克"
+            },
+            {
+              "name": "雞蛋",
+              "quantity": 2,
+              "unit": "顆"
+            },
+            {
+              "name": "食用油",
+              "quantity": 20,
+              "unit": "毫升"
+            },
+            {
+              "name": "高麗菜",
+              "quantity": 240,
+              "unit": "公克"
+            },
+            {
+              "name": "鹽",
+              "quantity": 4,
+              "unit": "公克"
+            }
+          ]
+        },
+        "inventory": {
+          "revision": 7,
+          "items": [
+            {
+              "name": "板豆腐",
+              "quantity": 100,
+              "unit": "公克"
+            },
+            {
+              "name": "蒜頭",
+              "quantity": 10,
+              "unit": "公克"
+            },
+            {
+              "name": "雞蛋",
+              "quantity": 2,
+              "unit": "顆"
+            },
+            {
+              "name": "食用油",
+              "quantity": 10,
+              "unit": "毫升"
+            },
+            {
+              "name": "高麗菜",
+              "quantity": 160,
+              "unit": "公克"
+            },
+            {
+              "name": "鹽",
+              "quantity": 6,
+              "unit": "公克"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "F15",
+      "mode": "workflow",
+      "action": "duplicate",
+      "input": "同一筆菜單連續確認兩次",
+      "expected": "already_confirmed",
+      "actual": "already_confirmed",
+      "outcome": "PASS",
+      "elapsed_ms": 9.472,
+      "stock": {
+        "雞蛋": 4,
+        "板豆腐": 300,
+        "高麗菜": 400,
+        "蒜頭": 20,
+        "食用油": 30,
+        "鹽": 10
+      },
+      "errors": [],
+      "detail": {
+        "confirmation": {
+          "status": "confirmed",
+          "deducted": [
+            {
+              "name": "板豆腐",
+              "quantity": 200,
+              "unit": "公克"
+            },
+            {
+              "name": "蒜頭",
+              "quantity": 10,
+              "unit": "公克"
+            },
+            {
+              "name": "雞蛋",
+              "quantity": 2,
+              "unit": "顆"
+            },
+            {
+              "name": "食用油",
+              "quantity": 20,
+              "unit": "毫升"
+            },
+            {
+              "name": "高麗菜",
+              "quantity": 240,
+              "unit": "公克"
+            },
+            {
+              "name": "鹽",
+              "quantity": 4,
+              "unit": "公克"
+            }
+          ]
+        },
+        "repeat": {
+          "status": "already_confirmed",
+          "deducted": [
+            {
+              "name": "板豆腐",
+              "quantity": 200,
+              "unit": "公克"
+            },
+            {
+              "name": "蒜頭",
+              "quantity": 10,
+              "unit": "公克"
+            },
+            {
+              "name": "雞蛋",
+              "quantity": 2,
+              "unit": "顆"
+            },
+            {
+              "name": "食用油",
+              "quantity": 20,
+              "unit": "毫升"
+            },
+            {
+              "name": "高麗菜",
+              "quantity": 240,
+              "unit": "公克"
+            },
+            {
+              "name": "鹽",
+              "quantity": 4,
+              "unit": "公克"
+            }
+          ]
+        },
+        "inventory": {
+          "revision": 7,
+          "items": [
+            {
+              "name": "板豆腐",
+              "quantity": 100,
+              "unit": "公克"
+            },
+            {
+              "name": "蒜頭",
+              "quantity": 10,
+              "unit": "公克"
+            },
+            {
+              "name": "雞蛋",
+              "quantity": 2,
+              "unit": "顆"
+            },
+            {
+              "name": "食用油",
+              "quantity": 10,
+              "unit": "毫升"
+            },
+            {
+              "name": "高麗菜",
+              "quantity": 160,
+              "unit": "公克"
+            },
+            {
+              "name": "鹽",
+              "quantity": 6,
+              "unit": "公克"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "F16",
+      "mode": "workflow",
+      "action": "stale",
+      "input": "規劃後另行修改雞蛋庫存，再確認舊菜單",
+      "expected": "stale_rejected",
+      "actual": "stale_rejected",
+      "outcome": "PASS",
+      "elapsed_ms": 7.953,
+      "stock": {
+        "雞蛋": 4,
+        "板豆腐": 300,
+        "高麗菜": 400,
+        "蒜頭": 20,
+        "食用油": 30,
+        "鹽": 10
+      },
+      "errors": [],
+      "detail": {
+        "message": "規劃後庫存已變更。請重新規劃，再確認扣除。",
+        "inventory": {
+          "revision": 7,
+          "items": [
+            {
+              "name": "板豆腐",
+              "quantity": 300,
+              "unit": "公克"
+            },
+            {
+              "name": "蒜頭",
+              "quantity": 20,
+              "unit": "公克"
+            },
+            {
+              "name": "雞蛋",
+              "quantity": 1,
+              "unit": "顆"
+            },
+            {
+              "name": "食用油",
+              "quantity": 30,
+              "unit": "毫升"
+            },
+            {
+              "name": "高麗菜",
+              "quantity": 400,
+              "unit": "公克"
+            },
+            {
+              "name": "鹽",
+              "quantity": 10,
+              "unit": "公克"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "F17",
+      "mode": "workflow",
+      "action": "preferences",
+      "input": "保存排除、優先食材後重開資料庫",
+      "expected": "preferences_persisted",
+      "actual": "preferences_persisted",
+      "outcome": "PASS",
+      "elapsed_ms": 4.974,
+      "stock": {
+        "雞蛋": 4,
+        "板豆腐": 300,
+        "高麗菜": 400,
+        "蒜頭": 20,
+        "食用油": 30,
+        "鹽": 10
+      },
+      "errors": [],
+      "detail": {
+        "excluded": [
+          "雞蛋"
+        ],
+        "priority": [
+          "板豆腐"
+        ]
+      }
+    },
+    {
+      "id": "F18",
+      "mode": "workflow",
+      "action": "invalid_preferences",
+      "input": "同一食材同時排除與優先",
+      "expected": "preference_conflict_rejected",
+      "actual": "preference_conflict_rejected",
+      "outcome": "PASS",
+      "elapsed_ms": 3.788,
+      "stock": {
+        "雞蛋": 4,
+        "板豆腐": 300,
+        "高麗菜": 400,
+        "蒜頭": 20,
+        "食用油": 30,
+        "鹽": 10
+      },
+      "errors": [],
+      "detail": {
+        "message": "同一食材不能同時排除與優先使用。",
+        "preferences": {
+          "excluded": [
+            "雞蛋"
+          ],
+          "priority": [
+            "板豆腐"
+          ]
+        }
+      }
+    },
+    {
+      "id": "F19",
+      "mode": "workflow",
+      "action": "cli_defaults",
+      "input": "命令列套用已儲存偏好，再覆寫本餐排除欄位",
+      "expected": "saved_then_overridden",
+      "actual": "saved_then_overridden",
+      "outcome": "PASS",
+      "elapsed_ms": 477.733,
+      "stock": {
+        "雞蛋": 4,
+        "板豆腐": 300,
+        "高麗菜": 400,
+        "蒜頭": 20,
+        "食用油": 30,
+        "鹽": 10
+      },
+      "errors": [],
+      "detail": {
+        "requests": [
+          {
+            "servings": 1,
+            "minutes": 30,
+            "dishes": 1,
+            "excluded": [
+              "雞蛋"
+            ],
+            "priority": [
+              "板豆腐"
+            ],
+            "shopping": false,
+            "preference": ""
+          },
+          {
+            "servings": 1,
+            "minutes": 30,
+            "dishes": 1,
+            "excluded": [
+              "高麗菜"
+            ],
+            "priority": [
+              "板豆腐"
+            ],
+            "shopping": false,
+            "preference": ""
+          }
+        ],
+        "preferences": {
+          "excluded": [
+            "雞蛋"
+          ],
+          "priority": [
+            "板豆腐"
+          ]
+        }
+      }
+    },
+    {
+      "id": "F20",
+      "mode": "workflow",
+      "action": "invalid_model",
+      "input": "模擬模型傳來不屬於候選的食譜 ID",
+      "expected": "unknown_recipe_rejected",
+      "actual": "unknown_recipe_rejected",
+      "outcome": "PASS",
+      "elapsed_ms": 0.515,
+      "stock": {
+        "雞蛋": 4,
+        "板豆腐": 300,
+        "高麗菜": 400,
+        "蒜頭": 20,
+        "食用油": 30,
+        "鹽": 10
+      },
+      "errors": [],
+      "detail": {
+        "status": "error",
+        "mode": "Ollama invalid selection fixture",
+        "message": "工具收到不在候選清單內的菜單，請重新規劃。",
+        "trace": [
+          {
+            "stage": "User Input",
+            "elapsed_ms": 0,
+            "mode": "Ollama invalid selection fixture",
+            "request": {
+              "servings": 1,
+              "minutes": 20,
+              "dishes": 1,
+              "excluded": [],
+              "priority": [],
+              "shopping": false,
+              "preference": ""
+            },
+            "repair_shortages": true
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "先取得目前庫存，再依排除食材與時間找食譜。"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "arguments": {}
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "inventory_snapshot",
+            "revision": 6,
+            "items": [
+              {
+                "name": "板豆腐",
+                "quantity": 300,
+                "unit": "公克"
+              },
+              {
+                "name": "蒜頭",
+                "quantity": 20,
+                "unit": "公克"
+              },
+              {
+                "name": "雞蛋",
+                "quantity": 4,
+                "unit": "顆"
+              },
+              {
+                "name": "食用油",
+                "quantity": 30,
+                "unit": "毫升"
+              },
+              {
+                "name": "高麗菜",
+                "quantity": 400,
+                "unit": "公克"
+              },
+              {
+                "name": "鹽",
+                "quantity": 10,
+                "unit": "公克"
+              }
+            ]
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "arguments": {
+              "excluded": [],
+              "minutes": 20
+            }
+          },
+          {
+            "stage": "Observation",
+            "elapsed_ms": 0,
+            "tool": "search_recipes",
+            "recipe_count": 29,
+            "options": [
+              {
+                "recipe_ids": [
+                  "R02"
+                ],
+                "names": [
+                  "蒜炒高麗菜"
+                ],
+                "missing": [],
+                "minutes": 8,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R01"
+                ],
+                "names": [
+                  "豆腐炒蛋"
+                ],
+                "missing": [],
+                "minutes": 10,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R10"
+                ],
+                "names": [
+                  "高麗菜蛋花湯"
+                ],
+                "missing": [],
+                "minutes": 12,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R29"
+                ],
+                "names": [
+                  "高麗菜豆腐湯"
+                ],
+                "missing": [],
+                "minutes": 15,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R12"
+                ],
+                "names": [
+                  "蒜炒菠菜"
+                ],
+                "missing": [
+                  {
+                    "name": "菠菜",
+                    "quantity": 150,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 8,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R21"
+                ],
+                "names": [
+                  "玉米炒蛋"
+                ],
+                "missing": [
+                  {
+                    "name": "罐裝玉米粒",
+                    "quantity": 75,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 9,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R11"
+                ],
+                "names": [
+                  "蒜炒青花菜"
+                ],
+                "missing": [
+                  {
+                    "name": "青花菜",
+                    "quantity": 150,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 10,
+                "uses_priority": []
+              },
+              {
+                "recipe_ids": [
+                  "R05"
+                ],
+                "names": [
+                  "洋蔥炒蛋"
+                ],
+                "missing": [
+                  {
+                    "name": "洋蔥",
+                    "quantity": 80,
+                    "unit": "公克"
+                  }
+                ],
+                "minutes": 11,
+                "uses_priority": []
+              }
+            ]
+          },
+          {
+            "stage": "Decision",
+            "elapsed_ms": 0,
+            "summary": "選一組候選菜單，交由工具加總並檢查。",
+            "mode": "Ollama invalid selection fixture"
+          },
+          {
+            "stage": "Model Call",
+            "elapsed_ms": 0,
+            "model": "invalid selection fixture"
+          },
+          {
+            "stage": "Tool Call",
+            "elapsed_ms": 0,
+            "tool": "validate_meal",
+            "arguments": {
+              "recipe_ids": [
+                "UNKNOWN"
+              ],
+              "servings": 1
+            }
+          },
+          {
+            "stage": "Error",
+            "elapsed_ms": 0,
+            "message": "工具收到不在候選清單內的菜單，請重新規劃。"
+          },
+          {
+            "stage": "Result",
+            "elapsed_ms": 0,
+            "status": "error",
+            "message": "工具收到不在候選清單內的菜單，請重新規劃。"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -22,6 +22,9 @@ class Storage:
                 CREATE TABLE IF NOT EXISTS meals (
                     id TEXT PRIMARY KEY, version INTEGER NOT NULL, required TEXT NOT NULL, confirmed TEXT
                 );
+                CREATE TABLE IF NOT EXISTS preferences (
+                    id INTEGER PRIMARY KEY CHECK(id=1), excluded TEXT NOT NULL, priority TEXT NOT NULL
+                );
             ''')
 
     @contextmanager
@@ -42,6 +45,19 @@ class Storage:
         with self.connect() as db:
             db.execute('BEGIN')
             return self.read(db)
+
+    def read_preferences(self):
+        with self.connect() as db:
+            row = db.execute('SELECT excluded, priority FROM preferences WHERE id=1').fetchone()
+        if row is None:
+            return {'excluded': [], 'priority': []}
+        return {'excluded': json.loads(row[0]), 'priority': json.loads(row[1])}
+
+    def save_preferences(self, excluded, priority):
+        with self.connect() as db:
+            db.execute('''INSERT INTO preferences VALUES (1, ?, ?)
+                          ON CONFLICT(id) DO UPDATE SET excluded=excluded.excluded, priority=excluded.priority''',
+                       (json.dumps(excluded), json.dumps(priority)))
 
     def set_item(self, name, quantity):
         with self.connect() as db:

@@ -1,0 +1,17 @@
+time="2026-12-20T20:24:58+08:00" level=warning msg="Using cgroups-v1 which is deprecated in favor of cgroups-v2 with Podman v5 and will be removed in a future version. Set environment variable `PODMAN_IGNORE_CGROUPSV1_WARNING` to hide this warning."
+test_combined_shortage_and_shopping_policy (test_agent.AgentTests.test_combined_shortage_and_shopping_policy) ... ok
+test_conflict_does_not_deduct (test_agent.AgentTests.test_conflict_does_not_deduct) ... ok
+test_model_failure_and_unknown_id (test_agent.AgentTests.test_model_failure_and_unknown_id) ... ok
+test_ollama_response_drives_real_validation (test_agent.AgentTests.test_ollama_response_drives_real_validation) ... ok
+test_repair_preserves_shopping_and_no_solution_outcomes (test_agent.AgentTests.test_repair_preserves_shopping_and_no_solution_outcomes) ... ok
+test_shortage_repair_revalidates_once_without_recalling_model (test_agent.AgentTests.test_shortage_repair_revalidates_once_without_recalling_model) ... ok
+test_time_exclusion_and_invalid_quantity (test_agent.AgentTests.test_time_exclusion_and_invalid_quantity) ... ok
+test_two_dishes_total_and_persistent_single_confirmation (test_agent.AgentTests.test_two_dishes_total_and_persistent_single_confirmation) ... ok
+test_inventory_preferences_and_confirmation (test_streamlit.TestStreamlit.test_inventory_preferences_and_confirmation) ... 2026-12-20 12:25:00.627 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-20 12:25:01.605 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.106s
+
+OK

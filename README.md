@@ -1,5 +1,72 @@
 # 冰箱食材與餐食規劃助手
 
+## 指定作業 4 期末專案
+
+使用者在網頁登錄食材與偏好，再規劃 1～2 人的一餐。期末版保存常用的排除、優先食材，並把它們帶入新一輪的網頁規劃。使用者可調整當餐條件。系統保留作業 2 的可查詢食譜、採買清單與確認扣庫存，以及作業 3 的一次缺料重選。
+
+- [期末專案規劃](docs/final/project-plan.pdf)
+- [期末技術報告](docs/final/technical-report.pdf)
+- [期末自我評估](docs/final/self-evaluation.pdf)
+- [20 個驗收案例](data/final_cases.json)、[逐案結果與原始追蹤](docs/evidence/final-acceptance.json)、[單元與網頁測試](docs/evidence/final-unit-ui.txt)、[容器實跑](docs/evidence/final-podman.json)
+
+### 系統需求與建置
+
+正式網頁需要 Podman。Windows 另需 WSL 2 與 Podman machine，Linux 可直接使用 Podman。初次建置須能下載 Python 3.11 映像與 `requirements.txt` 的 Streamlit 1.51.0。真實模型模式另需 Ollama 及 `qwen3:1.7b`，服務獨立於專案容器。已安裝 Podman machine 時可跳過初始化。
+
+```powershell
+podman machine init
+podman machine start
+podman build -t fridge-agent:final -f Containerfile .
+podman run -d --name fridge-agent-final -p 127.0.0.1:8502:8501 -v fridge-final-data:/app/data -e OLLAMA_HOST=http://host.containers.internal:11434 -e OLLAMA_MODEL=qwen3:1.7b fridge-agent:final
+```
+
+Linux 執行上面最後兩行即可。開啟 `http://127.0.0.1:8502` 後，依序使用「冰箱庫存」「食材偏好」「餐食規劃」。可先選「離線規則」操作。功能驗收若使用 Ollama 模式，先在主機執行 `ollama pull qwen3:1.7b`，確認主機、容器均能連到模型服務。Windows 若遇到橋接或 cgroup 問題，使用下方「Windows 上 Podman 連線不通時」的設定，將標籤改為 `fridge-agent:final`，資料卷改為 `fridge-final-data`，連接埠改為 `127.0.0.1:8502:8501`。同名容器已存在時，使用 `podman start fridge-agent-final` 恢復。不同版本可用不同容器名和主機埠並存。
+
+| 變數 | 用途 | 期末部署值 |
+|---|---|---|
+| `FRIDGE_DB` | SQLite 檔案位置 | 容器預設 `/app/data/fridge.sqlite3`，庫存與偏好放在具名資料卷 |
+| `OLLAMA_HOST` | 模型服務 URL | 容器可達的端點，Windows WSL 轉接通常為 `http://<WSL_IP>:11435` |
+| `OLLAMA_MODEL` | 可呼叫工具的模型 | 實測 `qwen3:1.7b`，容器啟動時明確指定 |
+
+### 驗收指令與預期結果
+
+```powershell
+podman run --rm fridge-agent:final python -m unittest discover -s tests -v
+podman run --rm fridge-agent:final python -m fridge.final_eval --output /tmp/final-offline.json
+podman exec fridge-agent-final python -m fridge.final_eval --ollama --output /tmp/final-acceptance.json
+podman cp fridge-agent-final:/tmp/final-acceptance.json ./final-acceptance.json
+```
+
+離線驗收預期執行 15 案，另將 5 個真實模型案例標為 `SKIP`。連上 Ollama 後可執行完整 20 案。驗收使用臨時資料庫，不會改動容器掛載的庫存。用 `python -X utf8 -m fridge.demo` 可先看獨立的短展示，S01 應回傳兩人份豆腐炒蛋與蒜炒高麗菜，預估 18 分鐘。
+
+命令列可用 `python -X utf8 -m fridge set-preferences --exclude 青花菜 --priority 板豆腐` 登錄偏好，食材必須使用 `python -X utf8 -m fridge ingredients` 列出的名稱。要套用時執行 `python -X utf8 -m fridge plan --saved-preferences`。同一欄位如另傳入 `--exclude` 或 `--priority`，明確傳入的內容優先。沒提供 `--saved-preferences` 時以單次輸入為準。
+
+### 除錯與資料維護
+
+- 網頁連不上時，以 `podman ps -a` 與 `podman logs fridge-agent-final` 確認容器，並檢查 8502 是否已被使用。健康檢查為 `http://127.0.0.1:8502/_stcore/health`，成功應回傳 `ok`。
+- 模型連線錯誤時，從主機測試 Ollama `/api/version`，再用相同容器設定測試容器是否能連到端點。`404` 時用 `ollama list` 確認模型標籤。模型服務暫時不可用時，可在規劃模式選擇離線規則。
+- 產生菜單後若更新過庫存，必須重新規劃才能確認扣除。備份資料時先停止容器，再依 Podman 環境備份整個 `fridge-final-data` 資料卷。
+
+#### WSL 網卡連線逾時時的期末驗收配置
+
+若 Windows 能連 Ollama 但 WSL 虛擬網卡連線逾時，可使用只在 WSL 回環地址監聽的本機程序轉接。需要 WSL 內的 `python3`、Windows 的 `python.exe`、WSL Interop 已啟用及 Windows Ollama 服務已啟動。第一個 PowerShell 視窗在專案根目錄執行以下指令並保持開啟。
+
+```powershell
+$windowsPython = (Get-Command python.exe).Source.Replace('\', '/')
+$wslPython = (wsl.exe -d podman-machine-default -u user --exec wslpath -a -u $windowsPython).Trim()
+wsl.exe -d podman-machine-default -u user --cd $pwd.Path --exec python3 scripts/ollama_wsl_relay.py 127.0.0.1 --windows-python $wslPython
+```
+
+在第二個 PowerShell 視窗，用 WSL 內的 Podman 建置及啟動。下例的 `--network host` 使容器可存取 WSL 回環服務，網頁亦明確綁定回環地址。資料卷名沿用 `fridge-final-data`。
+
+```powershell
+function Invoke-FridgePodman { wsl.exe -d podman-machine-default -u user --cd $pwd.Path -- /usr/bin/podman @args }
+Invoke-FridgePodman build --isolation chroot -t fridge-agent:final -f Containerfile .
+Invoke-FridgePodman run -d --cgroups=disabled --network host --name fridge-agent-final -v fridge-final-data:/app/data -e OLLAMA_HOST=http://127.0.0.1:11435 -e OLLAMA_MODEL=qwen3:1.7b fridge-agent:final streamlit run app.py --server.address=127.0.0.1 --server.port=8502 --server.headless=true --browser.gatherUsageStats=false
+Invoke-FridgePodman exec fridge-agent-final python -m fridge.final_eval --ollama --output /tmp/final-acceptance.json
+Invoke-FridgePodman cp fridge-agent-final:/tmp/final-acceptance.json ./final-acceptance.json
+```
+
 ## 指定作業 3 功能強化與實驗
 
 作業 3 加入一次有上限的缺料重選。當使用者禁止採買、首選菜單缺料且原候選內另有食材齊全的組合，Agent 依原排序挑出第一組可行菜單，並用同一份庫存快照再驗證一次。重選不再呼叫 Ollama。無可行方案、允許採買，以及模型回傳格式錯誤時，沿用原本的處置。
